@@ -56,7 +56,7 @@ var p3=$('#p3d'),lm=0;function sT(a,b,x,y){p3.style.setProperty('--rx',a+'deg');
 addEventListener('pointermove',function(e){lm=performance.now();var x=e.clientX/innerWidth,y=e.clientY/innerHeight;sT(((.5-y)*9).toFixed(1),((x-.5)*13).toFixed(1),(x*100).toFixed(0),(y*100).toFixed(0))});
 if(!rm)(function sw(t){if(t-lm>1800)sT((Math.sin(t/1500)*3).toFixed(1),(Math.sin(t/1900)*5).toFixed(1),(50+Math.sin(t/1500)*30).toFixed(0),28);requestAnimationFrame(sw)})(0);
 function route(){var r=location.hash==='#resume';$('#rsm').hidden=!r;document.body.classList.toggle('rs',r);if(r)$('#rsm').scrollTop=0}
-addEventListener('hashchange',route);route();$('#pr').onclick=function(){window.print()};
+addEventListener('hashchange',route);route();
 $$('[data-m]').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});
 addEventListener('scroll',function(){var h=document.documentElement;$('#bar').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
 var ck=$('#ckt'),cc=ck.getContext('2d'),TR=[],lt=0;
@@ -87,12 +87,13 @@ function downloadPdf(name,uris){toast('Preparing PDF');mkpdf(uris).then(function
 $('#dr').onclick=function(){window.print()};
 
 $('#dlc').onclick=function(){downloadPdf('Gokul_S_Certificate.pdf',[$('#lbi').src])};
-var hf=$('#hf'),TO='gokulsuresh.vlsi@gmail.com';
-function mk(){var n=$('#hn').value.trim(),e=$('#he').value.trim(),co=$('#hc').value.trim(),m=$('#hm').value.trim();return{su:'Hiring enquiry from '+(n||e),body:'Hi Gokul,\n\nMy name is '+n+(co?' from '+co:'')+'.\nMy email: '+e+'\n\n'+(m||'I viewed your portfolio and would like to connect about an opportunity.')+'\n'}}
+var hf=$('#hf'),hform=$('#hfm'),hstatus=$('#hire-status'),hsubmit=$('#hg');
 $('#hbtn').onclick=function(){hf.hidden=false;$('#hn').focus()};
 $('#hq').onclick=function(){hf.hidden=true};hf.addEventListener('click',function(e){if(e.target===hf)hf.hidden=true});
-$('#hfm').addEventListener('submit',function(ev){ev.preventDefault();var o=mk();window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+encodeURIComponent(o.su)+'&body='+encodeURIComponent(o.body),'_blank','noopener');hf.hidden=true});
-$('#hx').onclick=function(){if(!$('#hfm').reportValidity())return;var o=mk();location.href='mailto:'+TO+'?subject='+encodeURIComponent(o.su)+'&body='+encodeURIComponent(o.body)};
+hform.addEventListener('submit',async function(ev){ev.preventDefault();hstatus.hidden=false;hstatus.textContent='Sending your enquiry...';hsubmit.disabled=true;
+ try{var r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(hform)}),result=await r.json();if(!r.ok||!result.success)throw new Error(result.message||'The form could not be sent. Please try again.');hstatus.textContent='Thanks! Your enquiry has been sent.';hform.reset()}
+ catch(e){console.error('Unable to send the hiring enquiry through Web3Forms.',e);hstatus.textContent='Sorry, your enquiry could not be sent. Please try again in a moment.'}
+ finally{hsubmit.disabled=false}});
 var li=$('#lbi');li.addEventListener('click',function(e){e.stopPropagation();li.classList.toggle('z')});li.addEventListener('load',function(){li.classList.remove('z')});
 })();
 ;
