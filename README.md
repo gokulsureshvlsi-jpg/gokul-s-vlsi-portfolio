@@ -23,21 +23,17 @@ Open the folder in VS Code and use a local static server (for example, the Live 
 
 ## Publish with GitHub and Vercel
 
-1. Create an empty GitHub repository (without adding a README or other files).
-2. From this project folder, initialize Git and push the `main` branch:
+This project is published in the [gokul-s-vlsi-portfolio repository](https://github.com/gokulsureshvlsi-jpg/gokul-s-vlsi-portfolio) on the `main` branch. To publish future changes, run these commands from this project folder:
 
    ```powershell
-   git init
    git add .
-   git commit -m "Add portfolio"
-   git branch -M main
-   git remote add origin https://github.com/gokulsureshvlsi-jpg/gokul-s-vlsi-portfolio.git
-   git push -u origin main
+   git commit -m "Update portfolio"
+   git push
    ```
 
-3. In [Vercel](https://vercel.com/new), choose **Add New → Project**, import the GitHub repository, and leave the framework preset as **Other**. No build command or output directory is required; deploy the project root.
-4. Vercel will deploy the site and create preview deployments for pull requests. Pushes to the production branch publish updates automatically.
-5. To also use GitHub Pages, open the repository's **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, and save.
+In [Vercel](https://vercel.com/new), choose **Add New → Project**, import `gokul-sureshvlsi-jpg/gokul-s-vlsi-portfolio`, and leave the framework preset as **Other**. No build command or output directory is required; deploy the project root. Vercel will create preview deployments for pull requests, and pushes to `main` publish updates automatically.
+
+To also use GitHub Pages, open the repository's **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, and save.
 
 ## Before publishing
 
