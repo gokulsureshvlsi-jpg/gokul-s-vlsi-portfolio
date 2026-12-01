@@ -150,6 +150,7 @@ nav a.pill{padding:8px 18px;border-radius:99px;background:linear-gradient(120deg
 @media print{
 .rsm{overflow:visible}.rin{max-width:none}
 .paper{width:194mm!important;max-width:194mm!important;min-height:277mm!important;padding:8mm 10mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;color:#171717!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;font-size:8pt;line-height:1.12}
+.paper h2::after{display:none!important;content:none!important}
 .resume-header{padding-bottom:4mm;border-bottom:2px solid #34445a!important}.resume-header h1{font-size:18pt;color:#172b4d!important}.resume-header p{margin:.8mm 0;color:#171717!important}.resume-role{font-size:9pt;color:#34445a!important}.resume-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1mm 3mm}
 .resume-links a,.paper a{color:#173e70!important;text-decoration:underline!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 .resume-section{margin-top:3mm}.resume-section ul{padding-left:4mm;margin:1.5mm 0}.resume-section li{margin:.8mm 0}
