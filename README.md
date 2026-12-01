@@ -60,7 +60,7 @@ Open the project in VS Code and use a local static server, such as the Live Serv
 
 ### Resume and certificate updates
 
-The resume is searchable HTML and can be printed or saved as a text-based PDF. The ATS job-match checker compares pasted job-description keywords locally in your browser; it does not send the text to a service and is only a guide, not a guaranteed ATS score.
+The resume is searchable HTML and can be printed or saved as a text-based PDF. The resume view contains only the resume and its print/save controls.
 
 To add a certificate, place its full-size JPG and thumbnail in `assets/certificates/`, then add matching image paths in the `IMG` and `TH` maps and its title, issuer, date, and category in the `C` list in `script.js`. Certificates categorized as `VLSI and Semiconductors` or `Academic` appear in the resume automatically. Push the changes to `main` to update GitHub and trigger the Vercel deployment.
 
