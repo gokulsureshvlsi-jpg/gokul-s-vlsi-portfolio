@@ -1,56 +1,69 @@
-# Gokul S — Portfolio
+# Gokul S | VLSI Design & Technology
 
-Portfolio of a VLSI Design and Technology student at MKCE, Karur, looking for internships in VLSI design, semiconductors, and software development.
+**Electronics Engineering student at MKCE, Karur**<br>
+Exploring digital design, VLSI, semiconductors, and software development. **Open to internship opportunities.**
 
-**Live site:** https://gokul-s-vlsi-portfolio.vercel.app
+[![Live portfolio](https://img.shields.io/badge/Portfolio-Live%20on%20Vercel-black?style=for-the-badge&logo=vercel&logoColor=white)](https://gokul-s-vlsi-portfolio.vercel.app)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 
-## What's inside
+[Portfolio](https://gokul-s-vlsi-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/gokulsureshtech) · [GitHub](https://github.com/gokulsureshvlsi-jpg) · [Email](mailto:gokulsuresh.vlsi@gmail.com)
 
-- Projects: Verilog/ModelSim designs, ASTE sensor trust evaluation, Smart File Organizer, and Voice Notes AI
-- Certificates and awards, including the published patent application
-- Resume, journey, and contact links
+## About
 
-## Built with
+I am pursuing a B.E. in Electronics Engineering (VLSI Design and Technology) at M. Kumarasamy College of Engineering. I am building a foundation in digital electronics and Verilog HDL while exploring semiconductor design and software projects.
 
-HTML, CSS, and JavaScript. No frameworks, build step, or runtime dependencies.
+## Featured projects
 
-## Project structure
+### Adaptive Chip for Sensor Trust Evaluation
+
+A sensor-monitoring prototype that assigns trust scores to sensor readings and raises an alert when a reading appears unreliable. Built with an Arduino Nano, DHT11, MQ-2, and LDR sensors. **Published patent application 202641130562 A; co-inventor.**
+
+### 4-bit ALU and MUX designs
+
+Verilog RTL and testbenches for a 4-bit ALU, a 4-to-1 multiplexer, and a 2-to-1 multiplexer, simulated in ModelSim.
+
+### [Smart File Organizer](https://github.com/gokulsureshvlsi-jpg/Smart-File-Organizer)
+
+A Java desktop application that sorts files into categories and detects duplicates using SHA-256. Built with Java 21, JavaFX, and Maven.
+
+### [Voice Notes AI](https://github.com/gokulsureshvlsi-jpg/voice-notes-ai)
+
+A Python and Streamlit app that turns uploaded audio into transcripts, summaries, key points, and action items using the Gemini API.
+
+## Skills
+
+| Area | Technologies |
+| --- | --- |
+| VLSI and digital design | Verilog HDL (coursework), ModelSim, Vivado (learning), Digital Electronics |
+| Programming | Python, Java (basics), JavaScript |
+| Web | HTML5, CSS3, JavaScript |
+| Tools and frameworks | Linux, Git, GitHub, JavaFX, Streamlit |
+| Exploring | Cadence, Synopsys, Siemens EDA |
+
+## This portfolio
+
+The portfolio is a static front-end built with **HTML5, CSS3, and vanilla JavaScript**. It has no framework, build step, backend, or database.
 
 ```text
 .
-├── index.html
-├── styles.css
-├── script.js
-├── assets/
-│   ├── certificates/   # Certificate images and lightweight thumbnails
-│   ├── images/         # Portrait, project photos, and resume image
-│   └── favicon.svg
-├── .gitignore
-└── README.md
+├── index.html       # Page content and structure
+├── styles.css       # Layout, responsive styling, and animations
+├── script.js        # Interactions, certificate gallery, and PDF downloads
+└── assets/          # Portrait, project photos, certificates, and favicon
 ```
 
-The page structure is in `index.html`, presentation is in `styles.css`, and interactions are in `script.js`.
+### Run locally
 
-## Preview locally
+Open the project in VS Code and use a local static server, such as the Live Server extension. A server is needed for the resume and certificate PDF downloads to fetch their image files.
 
-Open the folder in VS Code and use a local static server (for example, the Live Server extension), then visit the URL it provides. Serving the files over HTTP also lets the resume and certificate download features fetch their images correctly.
+## Deployment
 
-## Publish with GitHub and Vercel
+The site is hosted on [Vercel](https://gokul-s-vlsi-portfolio.vercel.app) from this [GitHub repository](https://github.com/gokulsureshvlsi-jpg/gokul-s-vlsi-portfolio). There is no build command; deploy the repository root.
 
-The source is in the [gokul-s-vlsi-portfolio repository](https://github.com/gokulsureshvlsi-jpg/gokul-s-vlsi-portfolio) on the `main` branch. To publish future changes, run from this project folder:
+## Contact
 
-```powershell
-git add .
-git commit -m "Update portfolio"
-git push
-```
-
-To redeploy on [Vercel](https://vercel.com/new), import `gokulsureshvlsi-jpg/gokul-s-vlsi-portfolio`, choose **Other**, and deploy the project root without a build command. GitHub Pages can also be enabled under **Settings → Pages**, using branch `main` and folder `/(root)`.
-
-## Before publishing
-
-- Check contact details, project links, dates, awards, patent information, and certificate images for accuracy.
-- The site and its contact details are public once deployed. Do not add API keys, passwords, or other secrets to this static project.
-- Replace `assets/images/profile.jpg` and `assets/images/resume.jpg` to update the portrait and resume preview. Keep the resume image in JPEG format for PDF downloads.
-- Add certificate originals and thumbnails under `assets/certificates/`; update the certificate data in `script.js` when adding, removing, or renaming a certificate.
-- Update the page title and description in the `<head>` of `index.html` if your target role or portfolio details change.
+- Email: [gokulsuresh.vlsi@gmail.com](mailto:gokulsuresh.vlsi@gmail.com)
+- LinkedIn: [linkedin.com/in/gokulsureshtech](https://www.linkedin.com/in/gokulsureshtech)
+- GitHub: [github.com/gokulsureshvlsi-jpg](https://github.com/gokulsureshvlsi-jpg)
