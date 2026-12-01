@@ -16,12 +16,12 @@ endobj
 <</Type/Font/Subtype/Type1/BaseFont/Helvetica-Oblique/Encoding/WinAnsiEncoding>>
 endobj
 6 0 obj
-<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R>>>>/Contents 7 0 R/Annots[8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R]>>
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R/F4 17 0 R>>>>/Contents 7 0 R/Annots[8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R]>>
 endobj
 7 0 obj
 <</Length 7918>>
 stream
-0.11 0.12 0.14 rg BT /F2 21 Tf 1 0 0 1 48.00 799.00 Tm (Gokul S) Tj ET
+0.11 0.12 0.14 rg BT /F4 23 Tf 1 0 0 1 48.00 799.00 Tm (Gokul S) Tj ET
 0.11 0.12 0.14 rg BT /F1 8.9 Tf 1 0 0 1 48.00 774.00 Tm (Karur, Tamil Nadu, India) Tj ET
 0.11 0.12 0.14 rg BT /F1 8.9 Tf 1 0 0 1 151.45 774.00 Tm (|) Tj ET
 0.08 0.35 0.55 rg BT /F1 8.9 Tf 1 0 0 1 162.45 774.00 Tm (+91 7558123726) Tj ET
@@ -42,7 +42,7 @@ stream
 0.11 0.12 0.14 rg BT /F1 10 Tf 1 0 0 1 48.00 716.00 Tm (Second-year B.E. VLSI Design and Technology student with hands-on Verilog HDL and ModelSim) Tj ET
 0.11 0.12 0.14 rg BT /F1 10 Tf 1 0 0 1 48.00 703.00 Tm (practice, a published patent application, and projects in Python and Java. Seeking an internship) Tj ET
 0.11 0.12 0.14 rg BT /F1 10 Tf 1 0 0 1 48.00 690.00 Tm (in VLSI design, semiconductors, or software development.) Tj ET
-0.08 0.35 0.55 rg BT /F2 10.4 Tf 1 0 0 1 48.00 674.00 Tm (EDUCATION) Tj ET
+0.08 0.35 0.55 rg BT /F4 11.2 Tf 1 0 0 1 48.00 674.00 Tm (EDUCATION) Tj ET
 0.76 0.79 0.82 RG 0.7 w 48 667.00 m 547 667.00 l S
 0.11 0.12 0.14 rg BT /F2 9.8 Tf 1 0 0 1 48.00 655.00 Tm (M. Kumarasamy College of Engineering \(MKCE\), Karur, Tamil Nadu, India) Tj ET
 0.11 0.12 0.14 rg BT /F1 9.1 Tf 1 0 0 1 497.95 655.00 Tm (2025 - 2029) Tj ET
@@ -54,12 +54,12 @@ stream
 0.11 0.12 0.14 rg BT /F2 9.8 Tf 1 0 0 1 48.00 588.80 Tm (Government Higher Secondary School, Kethanur, Tamil Nadu, India) Tj ET
 0.11 0.12 0.14 rg BT /F1 9.1 Tf 1 0 0 1 502.41 588.80 Tm (April 2023) Tj ET
 0.11 0.12 0.14 rg BT /F3 9.5 Tf 1 0 0 1 48.00 576.10 Tm (Secondary School Leaving Certificate \(SSLC\) | 85.2%) Tj ET
-0.08 0.35 0.55 rg BT /F2 10.4 Tf 1 0 0 1 48.00 558.80 Tm (SKILLS) Tj ET
+0.08 0.35 0.55 rg BT /F4 11.2 Tf 1 0 0 1 48.00 558.80 Tm (SKILLS) Tj ET
 0.76 0.79 0.82 RG 0.7 w 48 551.80 m 547 551.80 l S
 0.11 0.12 0.14 rg BT /F1 9.7 Tf 1 0 0 1 48.00 539.80 Tm (Verilog HDL \(hands-on course and coursework\) | ModelSim | Vivado \(learning\) | Digital Electronics |) Tj ET
 0.11 0.12 0.14 rg BT /F1 9.7 Tf 1 0 0 1 48.00 527.00 Tm (RTL and Testbench Basics | Semiconductor Fundamentals | Python | Java \(basics\) | Linux | Git |) Tj ET
 0.11 0.12 0.14 rg BT /F1 9.7 Tf 1 0 0 1 48.00 514.20 Tm (GitHub | Arduino IDE | AI fundamentals | Arduino prototyping \(basics\)) Tj ET
-0.08 0.35 0.55 rg BT /F2 10.4 Tf 1 0 0 1 48.00 498.40 Tm (PROJECTS) Tj ET
+0.08 0.35 0.55 rg BT /F4 11.2 Tf 1 0 0 1 48.00 498.40 Tm (PROJECTS) Tj ET
 0.76 0.79 0.82 RG 0.7 w 48 491.40 m 547 491.40 l S
 0.11 0.12 0.14 rg BT /F2 9.9 Tf 1 0 0 1 48.00 479.40 Tm (Digital Design Projects | 4-bit ALU, 4-to-1 MUX, 2-to-1 MUX) Tj ET
 0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 467.00 Tm (Verilog HDL | ModelSim) Tj ET
@@ -83,7 +83,7 @@ stream
 0.08 0.35 0.55 RG 0.5 w 135.40 340.00 m 345.75 340.00 l S
 0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 329.20 Tm (Python | Streamlit | Gemini API) Tj ET
 0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 54.00 317.00 Tm (- Built an app to transcribe audio and generate summaries, action items, and key points.) Tj ET
-0.08 0.35 0.55 rg BT /F2 10.4 Tf 1 0 0 1 48.00 300.80 Tm (CERTIFICATIONS) Tj ET
+0.08 0.35 0.55 rg BT /F4 11.2 Tf 1 0 0 1 48.00 300.80 Tm (CERTIFICATIONS) Tj ET
 0.76 0.79 0.82 RG 0.7 w 48 293.80 m 547 293.80 l S
 0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 281.80 Tm (Verilog HDL - Hands On) Tj ET
 0.11 0.12 0.14 rg BT /F1 9 Tf 1 0 0 1 498.49 281.80 Tm (30 Nov 2026) Tj ET
@@ -100,7 +100,7 @@ stream
 0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 181.00 Tm (NxtWave CCBP 4.0 Academy) Tj ET
 0.11 0.12 0.14 rg BT /F1 9 Tf 1 0 0 1 498.49 181.00 Tm (In progress) Tj ET
 0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 168.90 Tm (Linux, Git/GitHub, Python | Self-reported) Tj ET
-0.08 0.35 0.55 rg BT /F2 10.4 Tf 1 0 0 1 48.00 152.80 Tm (ACHIEVEMENTS) Tj ET
+0.08 0.35 0.55 rg BT /F4 11.2 Tf 1 0 0 1 48.00 152.80 Tm (ACHIEVEMENTS) Tj ET
 0.76 0.79 0.82 RG 0.7 w 48 145.80 m 547 145.80 l S
 0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 48.00 133.80 Tm (- Second Prize, Project Presentation | EXPO FEST 2026, MKCE | 16 Oct 2026) Tj ET
 0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 48.00 121.60 Tm (- Best Award 2026 | Evoriea Skills training program, MKCE) Tj ET
@@ -134,8 +134,11 @@ endobj
 16 0 obj
 <</Type/Annot/Subtype/Link/Rect[135.40 339.60 345.75 351.70]/Border[0 0 0]/A<</S/URI/URI(https://github.com/gokulsureshvlsi-jpg/voice-notes-ai)>>>>
 endobj
+17 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Times-Bold/Encoding/WinAnsiEncoding>>
+endobj
 xref
-0 17
+0 18
 0000000000 65535 f 
 0000000042 00000 n 
 0000000087 00000 n 
@@ -143,18 +146,19 @@ xref
 0000000226 00000 n 
 0000000319 00000 n 
 0000000415 00000 n 
-0000000620 00000 n 
-0000008587 00000 n 
-0000008714 00000 n 
-0000008857 00000 n 
-0000009010 00000 n 
-0000009158 00000 n 
-0000009309 00000 n 
-0000009478 00000 n 
-0000009648 00000 n 
-0000009811 00000 n 
+0000000630 00000 n 
+0000008597 00000 n 
+0000008724 00000 n 
+0000008867 00000 n 
+0000009020 00000 n 
+0000009168 00000 n 
+0000009319 00000 n 
+0000009488 00000 n 
+0000009658 00000 n 
+0000009821 00000 n 
+0000009985 00000 n 
 trailer
-<</Size 17/Root 1 0 R>>
+<</Size 18/Root 1 0 R>>
 startxref
-9975
+10075
 %%EOF
