@@ -84,8 +84,6 @@ return new Blob(parts,{type:'application/pdf'})}
 function save(name,blob){function fallback(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}var p=(window.claude&&claude.use)?claude.use('downloads'):Promise.resolve(null);p.then(function(d){if(d)return d.save({filename:name,data:blob});fallback()}).catch(function(e){console.error('Unable to save PDF through the download integration.',e);fallback()})}
 function toast(t){var e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},2200)}
 function downloadPdf(name,uris){toast('Preparing PDF');mkpdf(uris).then(function(blob){save(name,blob)}).catch(function(e){console.error('Unable to create '+name+'.',e);toast('Could not prepare PDF. Please use Print or save as PDF.')})}
-$('#dr').onclick=function(){window.print()};
-
 $('#dlc').onclick=function(){downloadPdf('Gokul_S_Certificate.pdf',[$('#lbi').src])};
 var hf=$('#hf'),hform=$('#hfm'),hstatus=$('#hire-status'),hsubmit=$('#hg');
 $('#hbtn').onclick=function(){hf.hidden=false;$('#hn').focus()};
