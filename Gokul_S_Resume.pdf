@@ -4,7 +4,7 @@
 <</Type/Catalog/Pages 2 0 R>>
 endobj
 2 0 obj
-<</Type/Pages/Kids[5 0 R]/Count 1>>
+<</Type/Pages/Kids[6 0 R]/Count 1>>
 endobj
 3 0 obj
 <</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>
@@ -13,108 +13,142 @@ endobj
 <</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>
 endobj
 5 0 obj
-<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents 6 0 R/Annots[7 0 R 8 0 R 9 0 R 10 0 R 11 0 R]>>
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Oblique/Encoding/WinAnsiEncoding>>
 endobj
 6 0 obj
-<</Length 6685>>
-stream
-0.11 0.13 0.16 rg BT /F2 21 Tf 1 0 0 1 257.95 797.00 Tm (Gokul S) Tj ET
-0.10 0.28 0.46 rg BT /F2 9.4 Tf 1 0 0 1 135.21 773.00 Tm (VLSI Design and Technology Student | Aspiring VLSI Design Intern) Tj ET
-0.11 0.13 0.16 rg BT /F1 8.7 Tf 1 0 0 1 148.44 760.00 Tm (Karur, Tamil Nadu, India | +91 7558123726 | gokulsuresh.vlsi@gmail.com) Tj ET
-0.11 0.13 0.16 rg BT /F1 8.1 Tf 1 0 0 1 192.46 748.00 Tm (LinkedIn: ) Tj ET
-0.10 0.28 0.46 rg BT /F1 8.1 Tf 1 0 0 1 232.15 748.00 Tm (https://www.linkedin.com/in/gokulsureshtech) Tj ET
-0.10 0.28 0.46 RG 0.45 w 232.15 746.40 m 402.82 746.40 l S
-0.11 0.13 0.16 rg BT /F1 8.1 Tf 1 0 0 1 206.35 737.50 Tm (GitHub: ) Tj ET
-0.10 0.28 0.46 rg BT /F1 8.1 Tf 1 0 0 1 238.11 737.50 Tm (https://github.com/gokulsureshvlsi-jpg) Tj ET
-0.10 0.28 0.46 RG 0.45 w 238.11 735.90 m 388.93 735.90 l S
-0.11 0.13 0.16 rg BT /F1 8.1 Tf 1 0 0 1 194.45 727.00 Tm (Portfolio: ) Tj ET
-0.10 0.28 0.46 rg BT /F1 8.1 Tf 1 0 0 1 238.10 727.00 Tm (https://gokul-s-vlsi-portfolio.vercel.app) Tj ET
-0.10 0.28 0.46 RG 0.45 w 238.10 725.40 m 400.83 725.40 l S
-0.10 0.28 0.46 rg BT /F2 10.1 Tf 1 0 0 1 48.00 712.50 Tm (PROFESSIONAL SUMMARY) Tj ET
-0.76 0.81 0.87 RG 0.6 w 48 703.50 m 547 703.50 l S
-0.11 0.13 0.16 rg BT /F1 9.2 Tf 1 0 0 1 48.00 697.50 Tm (Second-year B.E. VLSI Design and Technology student with hands-on Verilog HDL and ModelSim practice, a) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.2 Tf 1 0 0 1 48.00 685.80 Tm (published patent application, and projects in Python and Java. Seeking an internship in VLSI design,) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.2 Tf 1 0 0 1 48.00 674.10 Tm (semiconductors, or software development.) Tj ET
-0.10 0.28 0.46 rg BT /F2 10.1 Tf 1 0 0 1 48.00 660.40 Tm (TECHNICAL SKILLS) Tj ET
-0.76 0.81 0.87 RG 0.6 w 48 651.40 m 547 651.40 l S
-0.11 0.13 0.16 rg BT /F2 9.1 Tf 1 0 0 1 48.00 645.40 Tm (Hardware Design:) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.1 Tf 1 0 0 1 131.62 645.40 Tm (Verilog HDL \(hands-on course and coursework\), ModelSim, Vivado \(learning\), Digital RTL) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.1 Tf 1 0 0 1 62.00 633.90 Tm (Electronics, and Testbench Basics, Semiconductor Fundamentals) Tj ET
-0.11 0.13 0.16 rg BT /F2 9.1 Tf 1 0 0 1 48.00 622.40 Tm (Programming:) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.1 Tf 1 0 0 1 111.97 622.40 Tm (Python, Java \(basics\)) Tj ET
-0.11 0.13 0.16 rg BT /F2 9.1 Tf 1 0 0 1 48.00 610.90 Tm (Tools:) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.1 Tf 1 0 0 1 82.48 610.90 Tm (Linux, Git, GitHub, Arduino IDE) Tj ET
-0.11 0.13 0.16 rg BT /F2 9.1 Tf 1 0 0 1 48.00 599.40 Tm (Other:) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.1 Tf 1 0 0 1 82.48 599.40 Tm (AI fundamentals, Arduino prototyping \(basics\)) Tj ET
-0.10 0.28 0.46 rg BT /F2 10.1 Tf 1 0 0 1 48.00 585.90 Tm (PROJECTS) Tj ET
-0.76 0.81 0.87 RG 0.6 w 48 576.90 m 547 576.90 l S
-0.11 0.13 0.16 rg BT /F2 9.35 Tf 1 0 0 1 48.00 570.90 Tm (Digital Design Projects | 4-bit ALU, 4-to-1 MUX, 2-to-1 MUX) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.1 Tf 1 0 0 1 59.00 559.50 Tm (Designed RTL and verified each design with testbenches simulated in ModelSim.) Tj ET
-0.11 0.13 0.16 rg BT /F2 9.35 Tf 1 0 0 1 48.00 547.30 Tm (Adaptive Chip for Sensor Trust Evaluation | Published Patent) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.1 Tf 1 0 0 1 59.00 535.90 Tm (Co-developed an Arduino Nano prototype that scores sensor trust and triggers an LED and buzzer below) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.1 Tf 1 0 0 1 59.00 524.70 Tm (85%. Patent application No. 202641130562 A, published 6 Nov 2026; named inventor.) Tj ET
-0.11 0.13 0.16 rg BT /F2 9.35 Tf 1 0 0 1 48.00 512.50 Tm (Smart File Organizer) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.1 Tf 1 0 0 1 59.00 501.10 Tm (Built a JavaFX desktop app to organize files by category and detect duplicates using SHA-256 hashing.) Tj ET
-0.10 0.28 0.46 rg BT /F1 8.4 Tf 1 0 0 1 59.00 489.90 Tm (https://github.com/gokulsureshvlsi-jpg/Smart-File-Organizer) Tj ET
-0.10 0.28 0.46 RG 0.45 w 59.00 488.30 m 301.84 488.30 l S
-0.11 0.13 0.16 rg BT /F2 9.35 Tf 1 0 0 1 48.00 478.40 Tm (Voice Notes AI) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.1 Tf 1 0 0 1 59.00 467.00 Tm (Built a Python and Streamlit app using the Gemini API to transcribe audio and generate summaries,) Tj ET
-0.11 0.13 0.16 rg BT /F1 9.1 Tf 1 0 0 1 59.00 455.80 Tm (action items, and key points.) Tj ET
-0.10 0.28 0.46 rg BT /F1 8.4 Tf 1 0 0 1 59.00 444.60 Tm (https://github.com/gokulsureshvlsi-jpg/voice-notes-ai) Tj ET
-0.10 0.28 0.46 RG 0.45 w 59.00 443.00 m 277.15 443.00 l S
-0.10 0.28 0.46 rg BT /F2 10.1 Tf 1 0 0 1 48.00 431.10 Tm (EDUCATION) Tj ET
-0.76 0.81 0.87 RG 0.6 w 48 422.10 m 547 422.10 l S
-0.11 0.13 0.16 rg BT /F2 9.2 Tf 1 0 0 1 48.00 416.10 Tm (B.E. in VLSI Design and Technology | 2025-2029) Tj ET
-0.11 0.13 0.16 rg BT /F1 9 Tf 1 0 0 1 59.00 404.70 Tm (M. Kumarasamy College of Engineering \(MKCE\), Karur, Tamil Nadu, India) Tj ET
-0.11 0.13 0.16 rg BT /F2 9.2 Tf 1 0 0 1 48.00 392.60 Tm (Higher Secondary Examination \(HSE +2\) | 84% | July 2025) Tj ET
-0.11 0.13 0.16 rg BT /F1 9 Tf 1 0 0 1 59.00 381.20 Tm (Tiruppur District Government Higher Secondary School, Udumalpet, Tamil Nadu, India) Tj ET
-0.11 0.13 0.16 rg BT /F2 9.2 Tf 1 0 0 1 48.00 369.10 Tm (Secondary School Leaving Certificate \(SSLC\) | 85.2% | April 2023) Tj ET
-0.11 0.13 0.16 rg BT /F1 9 Tf 1 0 0 1 59.00 357.70 Tm (Government Higher Secondary School, Kethanur, Tamil Nadu, India) Tj ET
-0.10 0.28 0.46 rg BT /F2 10.1 Tf 1 0 0 1 48.00 343.60 Tm (CERTIFICATIONS) Tj ET
-0.76 0.81 0.87 RG 0.6 w 48 334.60 m 547 334.60 l S
-0.11 0.13 0.16 rg BT /F1 9 Tf 1 0 0 1 57.00 328.60 Tm (Verilog HDL - Hands On, Maven Silicon, Bangalore | 30 Nov 2026) Tj ET
-0.11 0.13 0.16 rg BT /F1 9 Tf 1 0 0 1 57.00 317.50 Tm (VLSI for Beginners, NIELIT Calicut, Chips to Startup Programme \(MeitY\) | 10-14 Nov 2026) Tj ET
-0.11 0.13 0.16 rg BT /F1 9 Tf 1 0 0 1 57.00 306.40 Tm (Introduction to Semiconductors, Intel, India Semiconductor Mission and MeitY | 29 Nov 2026) Tj ET
-0.11 0.13 0.16 rg BT /F1 9 Tf 1 0 0 1 57.00 295.30 Tm (Fundamentals of Artificial Intelligence, NPTEL, IIT Guwahati | Elite certificate | Jul-Oct 2026) Tj ET
-0.11 0.13 0.16 rg BT /F1 9 Tf 1 0 0 1 57.00 284.20 Tm (NxtWave CCBP 4.0 Academy | Linux, Git/GitHub, Python | In progress) Tj ET
-0.10 0.28 0.46 rg BT /F2 10.1 Tf 1 0 0 1 48.00 271.10 Tm (ACHIEVEMENTS) Tj ET
-0.76 0.81 0.87 RG 0.6 w 48 262.10 m 547 262.10 l S
-0.11 0.13 0.16 rg BT /F1 9 Tf 1 0 0 1 57.00 256.10 Tm (Second Prize, Project Presentation | EXPO FEST 2026, MKCE | 16 Oct 2026) Tj ET
-0.11 0.13 0.16 rg BT /F1 9 Tf 1 0 0 1 57.00 245.00 Tm (Best Award 2026 | Evoriea Skills training program, MKCE) Tj ET
-0.11 0.13 0.16 rg BT /F1 9 Tf 1 0 0 1 57.00 233.90 Tm (Named inventor | Published patent application No. 202641130562 A | Nov 2026) Tj ET
-endstream
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R>>>>/Contents 7 0 R/Annots[8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R]>>
 endobj
 7 0 obj
-<</Type/Annot/Subtype/Link/Rect[232.15 746.00 402.82 758.10]/Border[0 0 0]/A<</S/URI/URI(https://www.linkedin.com/in/gokulsureshtech)>>>>
+<</Length 7360>>
+stream
+0.11 0.12 0.14 rg BT /F2 21 Tf 1 0 0 1 48.00 799.00 Tm (Gokul S) Tj ET
+0.08 0.35 0.55 rg BT /F1 8.9 Tf 1 0 0 1 48.00 774.00 Tm (+91 7558123726) Tj ET
+0.08 0.35 0.55 RG 0.5 w 48.00 772.40 m 109.05 772.40 l S
+0.08 0.35 0.55 rg BT /F1 8.9 Tf 1 0 0 1 119.25 774.00 Tm (gokulsuresh.vlsi@gmail.com) Tj ET
+0.08 0.35 0.55 RG 0.5 w 119.25 772.40 m 232.64 772.40 l S
+0.11 0.12 0.14 rg BT /F1 8.9 Tf 1 0 0 1 242.84 774.00 Tm (Karur, Tamil Nadu, India) Tj ET
+0.08 0.35 0.55 rg BT /F1 8.9 Tf 1 0 0 1 356.50 774.00 Tm (GitHub) Tj ET
+0.08 0.35 0.55 RG 0.5 w 356.50 772.40 m 382.67 772.40 l S
+0.08 0.35 0.55 rg BT /F1 8.9 Tf 1 0 0 1 391.87 774.00 Tm (LinkedIn) Tj ET
+0.08 0.35 0.55 RG 0.5 w 391.87 772.40 m 426.76 772.40 l S
+0.08 0.35 0.55 rg BT /F1 8.9 Tf 1 0 0 1 435.96 774.00 Tm (Portfolio) Tj ET
+0.08 0.35 0.55 RG 0.5 w 435.96 772.40 m 475.21 772.40 l S
+0.08 0.43 0.62 RG 1.1 w 48 767.00 m 547 767.00 l S
+0.11 0.12 0.14 rg BT /F1 10 Tf 1 0 0 1 48.00 753.00 Tm (Second-year B.E. VLSI Design and Technology student with hands-on Verilog HDL and ModelSim) Tj ET
+0.11 0.12 0.14 rg BT /F1 10 Tf 1 0 0 1 48.00 740.00 Tm (practice, a published patent application, and projects in Python and Java. Seeking an internship) Tj ET
+0.11 0.12 0.14 rg BT /F1 10 Tf 1 0 0 1 48.00 727.00 Tm (in VLSI design, semiconductors, or software development.) Tj ET
+0.08 0.35 0.55 rg BT /F2 10.4 Tf 1 0 0 1 48.00 711.00 Tm (EDUCATION) Tj ET
+0.76 0.79 0.82 RG 0.7 w 48 704.00 m 547 704.00 l S
+0.11 0.12 0.14 rg BT /F2 9.8 Tf 1 0 0 1 48.00 692.00 Tm (M. Kumarasamy College of Engineering \(MKCE\), Karur, Tamil Nadu, India) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.1 Tf 1 0 0 1 497.95 692.00 Tm (2025 - 2029) Tj ET
+0.11 0.12 0.14 rg BT /F3 9.5 Tf 1 0 0 1 48.00 679.30 Tm (B.E. in VLSI Design and Technology) Tj ET
+0.11 0.12 0.14 rg BT /F2 9.8 Tf 1 0 0 1 48.00 665.00 Tm (Tiruppur District Government Higher Secondary School, Udumalpet, Tamil Nadu, India) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.1 Tf 1 0 0 1 506.87 665.00 Tm (July 2025) Tj ET
+0.11 0.12 0.14 rg BT /F3 9.5 Tf 1 0 0 1 48.00 652.30 Tm (Higher Secondary Examination \(HSE +2\) | 84%) Tj ET
+0.11 0.12 0.14 rg BT /F2 9.8 Tf 1 0 0 1 48.00 638.00 Tm (Government Higher Secondary School, Kethanur, Tamil Nadu, India) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.1 Tf 1 0 0 1 502.41 638.00 Tm (April 2023) Tj ET
+0.11 0.12 0.14 rg BT /F3 9.5 Tf 1 0 0 1 48.00 625.30 Tm (Secondary School Leaving Certificate \(SSLC\) | 85.2%) Tj ET
+0.08 0.35 0.55 rg BT /F2 10.4 Tf 1 0 0 1 48.00 608.00 Tm (SKILLS) Tj ET
+0.76 0.79 0.82 RG 0.7 w 48 601.00 m 547 601.00 l S
+0.11 0.12 0.14 rg BT /F1 9.7 Tf 1 0 0 1 48.00 589.00 Tm (Verilog HDL \(hands-on course and coursework\) | ModelSim | Vivado \(learning\) | Digital Electronics |) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.7 Tf 1 0 0 1 48.00 576.20 Tm (RTL and Testbench Basics | Semiconductor Fundamentals | Python | Java \(basics\) | Linux | Git |) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.7 Tf 1 0 0 1 48.00 563.40 Tm (GitHub | Arduino IDE | AI fundamentals | Arduino prototyping \(basics\)) Tj ET
+0.08 0.35 0.55 rg BT /F2 10.4 Tf 1 0 0 1 48.00 547.60 Tm (PROJECTS) Tj ET
+0.76 0.79 0.82 RG 0.7 w 48 540.60 m 547 540.60 l S
+0.11 0.12 0.14 rg BT /F2 9.9 Tf 1 0 0 1 48.00 528.60 Tm (Digital Design Projects | 4-bit ALU, 4-to-1 MUX, 2-to-1 MUX) Tj ET
+0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 516.20 Tm (Verilog HDL | ModelSim) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 54.00 504.00 Tm (- Designed RTL and verified each design with testbenches simulated in ModelSim.) Tj ET
+0.11 0.12 0.14 rg BT /F2 9.9 Tf 1 0 0 1 48.00 490.80 Tm (Adaptive Chip for Sensor Trust Evaluation | Published Patent) Tj ET
+0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 478.40 Tm (Arduino Nano) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 54.00 466.20 Tm (- Co-developed a prototype that scores sensor trust and triggers an LED and buzzer when a score falls) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 54.00 454.00 Tm (below 85%.) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 54.00 441.80 Tm (- Patent application No. 202641130562 A, published 6 Nov 2026; named inventor.) Tj ET
+0.11 0.12 0.14 rg BT /F2 9.9 Tf 1 0 0 1 48.00 428.60 Tm (Smart File Organizer) Tj ET
+0.08 0.35 0.55 RG 0.5 w 48.00 427.00 m 152.94 427.00 l S
+0.11 0.12 0.14 rg BT /F1 8.1 Tf 1 0 0 1 158.94 428.60 Tm (  ) Tj ET
+0.08 0.35 0.55 rg BT /F1 8.1 Tf 1 0 0 1 166.88 428.60 Tm (https://github.com/gokulsureshvlsi-jpg/Smart-File-Organizer) Tj ET
+0.08 0.35 0.55 RG 0.5 w 166.88 427.00 m 401.05 427.00 l S
+0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 416.20 Tm (Java | JavaFX | SHA-256 hashing) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 54.00 404.00 Tm (- Built a desktop app to organize files by category and detect duplicate files.) Tj ET
+0.11 0.12 0.14 rg BT /F2 9.9 Tf 1 0 0 1 48.00 390.80 Tm (Voice Notes AI) Tj ET
+0.08 0.35 0.55 RG 0.5 w 48.00 389.20 m 121.46 389.20 l S
+0.11 0.12 0.14 rg BT /F1 8.1 Tf 1 0 0 1 127.46 390.80 Tm (  ) Tj ET
+0.08 0.35 0.55 rg BT /F1 8.1 Tf 1 0 0 1 135.40 390.80 Tm (https://github.com/gokulsureshvlsi-jpg/voice-notes-ai) Tj ET
+0.08 0.35 0.55 RG 0.5 w 135.40 389.20 m 345.75 389.20 l S
+0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 378.40 Tm (Python | Streamlit | Gemini API) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 54.00 366.20 Tm (- Built an app to transcribe audio and generate summaries, action items, and key points.) Tj ET
+0.08 0.35 0.55 rg BT /F2 10.4 Tf 1 0 0 1 48.00 350.00 Tm (CERTIFICATIONS) Tj ET
+0.76 0.79 0.82 RG 0.7 w 48 343.00 m 547 343.00 l S
+0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 331.00 Tm (Verilog HDL - Hands On) Tj ET
+0.11 0.12 0.14 rg BT /F1 9 Tf 1 0 0 1 498.49 331.00 Tm (30 Nov 2026) Tj ET
+0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 318.90 Tm (Maven Silicon, Bangalore) Tj ET
+0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 305.80 Tm (VLSI for Beginners) Tj ET
+0.11 0.12 0.14 rg BT /F1 9 Tf 1 0 0 1 485.26 305.80 Tm (10-14 Nov 2026) Tj ET
+0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 293.70 Tm (NIELIT Calicut, Chips to Startup Programme \(MeitY\)) Tj ET
+0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 280.60 Tm (Introduction to Semiconductors) Tj ET
+0.11 0.12 0.14 rg BT /F1 9 Tf 1 0 0 1 498.49 280.60 Tm (29 Nov 2026) Tj ET
+0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 268.50 Tm (Intel, India Semiconductor Mission and MeitY) Tj ET
+0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 255.40 Tm (Fundamentals of Artificial Intelligence) Tj ET
+0.11 0.12 0.14 rg BT /F1 9 Tf 1 0 0 1 494.08 255.40 Tm (Jul-Oct 2026) Tj ET
+0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 243.30 Tm (NPTEL, IIT Guwahati | Elite certificate) Tj ET
+0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 230.20 Tm (NxtWave CCBP 4.0 Academy) Tj ET
+0.11 0.12 0.14 rg BT /F1 9 Tf 1 0 0 1 498.49 230.20 Tm (In progress) Tj ET
+0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 218.10 Tm (Linux, Git/GitHub, Python | Self-reported) Tj ET
+0.08 0.35 0.55 rg BT /F2 10.4 Tf 1 0 0 1 48.00 202.00 Tm (ACHIEVEMENTS) Tj ET
+0.76 0.79 0.82 RG 0.7 w 48 195.00 m 547 195.00 l S
+0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 48.00 183.00 Tm (- Second Prize, Project Presentation | EXPO FEST 2026, MKCE | 16 Oct 2026) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 48.00 170.80 Tm (- Best Award 2026 | Evoriea Skills training program, MKCE) Tj ET
+0.11 0.12 0.14 rg BT /F1 9.5 Tf 1 0 0 1 48.00 158.60 Tm (- Named inventor | Published patent application No. 202641130562 A | Nov 2026) Tj ET
+endstream
 endobj
 8 0 obj
-<</Type/Annot/Subtype/Link/Rect[238.11 735.50 388.93 747.60]/Border[0 0 0]/A<</S/URI/URI(https://github.com/gokulsureshvlsi-jpg)>>>>
+<</Type/Annot/Subtype/Link/Rect[48.00 772.00 109.05 784.90]/Border[0 0 0]/A<</S/URI/URI(tel:+917558123726)>>>>
 endobj
 9 0 obj
-<</Type/Annot/Subtype/Link/Rect[238.10 725.00 400.83 737.10]/Border[0 0 0]/A<</S/URI/URI(https://gokul-s-vlsi-portfolio.vercel.app)>>>>
+<</Type/Annot/Subtype/Link/Rect[119.25 772.00 232.64 784.90]/Border[0 0 0]/A<</S/URI/URI(mailto:gokulsuresh.vlsi@gmail.com)>>>>
 endobj
 10 0 obj
-<</Type/Annot/Subtype/Link/Rect[59.00 487.90 301.84 500.30]/Border[0 0 0]/A<</S/URI/URI(https://github.com/gokulsureshvlsi-jpg/Smart-File-Organizer)>>>>
+<</Type/Annot/Subtype/Link/Rect[356.50 772.00 382.67 784.90]/Border[0 0 0]/A<</S/URI/URI(https://github.com/gokulsureshvlsi-jpg)>>>>
 endobj
 11 0 obj
-<</Type/Annot/Subtype/Link/Rect[59.00 442.60 277.15 455.00]/Border[0 0 0]/A<</S/URI/URI(https://github.com/gokulsureshvlsi-jpg/voice-notes-ai)>>>>
+<</Type/Annot/Subtype/Link/Rect[391.87 772.00 426.76 784.90]/Border[0 0 0]/A<</S/URI/URI(https://www.linkedin.com/in/gokulsureshtech)>>>>
+endobj
+12 0 obj
+<</Type/Annot/Subtype/Link/Rect[435.96 772.00 475.21 784.90]/Border[0 0 0]/A<</S/URI/URI(https://gokul-s-vlsi-portfolio.vercel.app)>>>>
+endobj
+13 0 obj
+<</Type/Annot/Subtype/Link/Rect[48.00 426.60 152.94 440.50]/Border[0 0 0]/A<</S/URI/URI(https://github.com/gokulsureshvlsi-jpg/Smart-File-Organizer)>>>>
+endobj
+14 0 obj
+<</Type/Annot/Subtype/Link/Rect[166.88 426.60 401.05 438.70]/Border[0 0 0]/A<</S/URI/URI(https://github.com/gokulsureshvlsi-jpg/Smart-File-Organizer)>>>>
+endobj
+15 0 obj
+<</Type/Annot/Subtype/Link/Rect[48.00 388.80 121.46 402.70]/Border[0 0 0]/A<</S/URI/URI(https://github.com/gokulsureshvlsi-jpg/voice-notes-ai)>>>>
+endobj
+16 0 obj
+<</Type/Annot/Subtype/Link/Rect[135.40 388.80 345.75 400.90]/Border[0 0 0]/A<</S/URI/URI(https://github.com/gokulsureshvlsi-jpg/voice-notes-ai)>>>>
 endobj
 xref
-0 12
+0 17
 0000000000 65535 f 
 0000000042 00000 n 
 0000000087 00000 n 
 0000000138 00000 n 
 0000000226 00000 n 
 0000000319 00000 n 
-0000000486 00000 n 
-0000007220 00000 n 
-0000007373 00000 n 
-0000007521 00000 n 
-0000007672 00000 n 
-0000007841 00000 n 
+0000000415 00000 n 
+0000000620 00000 n 
+0000008029 00000 n 
+0000008155 00000 n 
+0000008298 00000 n 
+0000008447 00000 n 
+0000008601 00000 n 
+0000008753 00000 n 
+0000008922 00000 n 
+0000009092 00000 n 
+0000009255 00000 n 
 trailer
-<</Size 12/Root 1 0 R>>
+<</Size 17/Root 1 0 R>>
 startxref
-8004
+9419
 %%EOF
