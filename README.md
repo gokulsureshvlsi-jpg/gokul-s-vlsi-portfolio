@@ -62,7 +62,7 @@ Open the project in VS Code and use a local static server, such as the Live Serv
 
 The resume is searchable, ATS-readable HTML with a direct download for the text-based PDF at `Gokul_S_Resume.pdf`. The PDF uses a clean, single-column A4 layout, selectable text, and blue section headings.
 
-To add a certificate, place its full-size JPG and thumbnail in `assets/certificates/`, then add matching image paths in the `IMG` and `TH` maps and its title, issuer, date, and category in the `C` list in `script.js`. Certificates categorized as `VLSI and Semiconductors` or `Academic` appear in the resume automatically. Push the changes to `main` to update GitHub and trigger the Vercel deployment.
+To add a certificate, place its full-size JPG and thumbnail in `assets/certificates/`, then add matching image paths in the `IMG` and `TH` maps and its title, issuer, date, category, and image key in the `C` list in `script.js`. Completed certificates categorized as `VLSI and Semiconductors` or `Academic` appear in the resume with links to their full-size proof images. Keep in-progress credentials unlinked until certificate proof is available. Push the changes to `main` to update GitHub and trigger the Vercel deployment.
 
 ## Deployment
 

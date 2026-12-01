@@ -16,10 +16,10 @@ endobj
 <</Type/Font/Subtype/Type1/BaseFont/Helvetica-Oblique/Encoding/WinAnsiEncoding>>
 endobj
 6 0 obj
-<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R/F4 17 0 R>>>>/Contents 7 0 R/Annots[8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R]>>
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R/F4 17 0 R>>>>/Contents 7 0 R/Annots[8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 18 0 R 19 0 R 20 0 R 21 0 R]>>
 endobj
 7 0 obj
-<</Length 7918>>
+<</Length 8697>>
 stream
 0.11 0.12 0.14 rg BT /F4 23 Tf 1 0 0 1 48.00 799.00 Tm (Gokul S) Tj ET
 0.11 0.12 0.14 rg BT /F1 8.9 Tf 1 0 0 1 48.00 774.00 Tm (Karur, Tamil Nadu, India) Tj ET
@@ -86,15 +86,23 @@ stream
 0.08 0.35 0.55 rg BT /F4 11.2 Tf 1 0 0 1 48.00 300.80 Tm (CERTIFICATIONS) Tj ET
 0.76 0.79 0.82 RG 0.7 w 48 293.80 m 547 293.80 l S
 0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 281.80 Tm (Verilog HDL - Hands On) Tj ET
+0.08 0.35 0.55 rg BT /F1 7.1 Tf 1 0 0 1 168.11 331.00 Tm (https://gokul-s-vlsi-portfolio.vercel.app/assets/certificates/maven.jpg) Tj ET
+0.08 0.35 0.55 RG 0.5 w 168.11 329.40 m 385.15 329.40 l S
 0.11 0.12 0.14 rg BT /F1 9 Tf 1 0 0 1 498.49 281.80 Tm (30 Nov 2026) Tj ET
 0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 269.70 Tm (Maven Silicon, Bangalore) Tj ET
 0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 256.60 Tm (VLSI for Beginners) Tj ET
+0.08 0.35 0.55 rg BT /F1 7.1 Tf 1 0 0 1 142.79 305.80 Tm (https://gokul-s-vlsi-portfolio.vercel.app/assets/certificates/vlsi.jpg) Tj ET
+0.08 0.35 0.55 RG 0.5 w 142.79 304.20 m 348.76 304.20 l S
 0.11 0.12 0.14 rg BT /F1 9 Tf 1 0 0 1 485.26 256.60 Tm (10-14 Nov 2026) Tj ET
 0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 244.50 Tm (NIELIT Calicut, Chips to Startup Programme \(MeitY\)) Tj ET
 0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 231.40 Tm (Introduction to Semiconductors) Tj ET
+0.08 0.35 0.55 rg BT /F1 7.1 Tf 1 0 0 1 203.13 280.60 Tm (https://gokul-s-vlsi-portfolio.vercel.app/assets/certificates/semis.jpg) Tj ET
+0.08 0.35 0.55 RG 0.5 w 203.13 279.00 m 417.39 279.00 l S
 0.11 0.12 0.14 rg BT /F1 9 Tf 1 0 0 1 498.49 231.40 Tm (29 Nov 2026) Tj ET
 0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 219.30 Tm (Intel, India Semiconductor Mission and MeitY) Tj ET
 0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 206.20 Tm (Fundamentals of Artificial Intelligence) Tj ET
+0.08 0.35 0.55 rg BT /F1 7.1 Tf 1 0 0 1 231.18 255.40 Tm (https://gokul-s-vlsi-portfolio.vercel.app/assets/certificates/nptel.jpg) Tj ET
+0.08 0.35 0.55 RG 0.5 w 231.18 253.80 m 442.30 253.80 l S
 0.11 0.12 0.14 rg BT /F1 9 Tf 1 0 0 1 494.08 206.20 Tm (Jul-Oct 2026) Tj ET
 0.11 0.12 0.14 rg BT /F3 9.3 Tf 1 0 0 1 48.00 194.10 Tm (NPTEL, IIT Guwahati | Elite certificate) Tj ET
 0.11 0.12 0.14 rg BT /F2 9.7 Tf 1 0 0 1 48.00 181.00 Tm (NxtWave CCBP 4.0 Academy) Tj ET
@@ -137,8 +145,20 @@ endobj
 17 0 obj
 <</Type/Font/Subtype/Type1/BaseFont/Times-Bold/Encoding/WinAnsiEncoding>>
 endobj
+18 0 obj
+<</Type/Annot/Subtype/Link/Rect[168.11 329.00 385.15 340.00]/Border[0 0 0]/A<</S/URI/URI(https://gokul-s-vlsi-portfolio.vercel.app/assets/certificates/maven.jpg)>>>>
+endobj
+19 0 obj
+<</Type/Annot/Subtype/Link/Rect[142.79 303.80 348.76 314.80]/Border[0 0 0]/A<</S/URI/URI(https://gokul-s-vlsi-portfolio.vercel.app/assets/certificates/vlsi.jpg)>>>>
+endobj
+20 0 obj
+<</Type/Annot/Subtype/Link/Rect[203.13 278.60 417.39 289.60]/Border[0 0 0]/A<</S/URI/URI(https://gokul-s-vlsi-portfolio.vercel.app/assets/certificates/semis.jpg)>>>>
+endobj
+21 0 obj
+<</Type/Annot/Subtype/Link/Rect[231.18 253.40 442.30 264.40]/Border[0 0 0]/A<</S/URI/URI(https://gokul-s-vlsi-portfolio.vercel.app/assets/certificates/nptel.jpg)>>>>
+endobj
 xref
-0 18
+0 22
 0000000000 65535 f 
 0000000042 00000 n 
 0000000087 00000 n 
@@ -146,19 +166,23 @@ xref
 0000000226 00000 n 
 0000000319 00000 n 
 0000000415 00000 n 
-0000000630 00000 n 
-0000008597 00000 n 
-0000008724 00000 n 
-0000008867 00000 n 
-0000009020 00000 n 
-0000009168 00000 n 
-0000009319 00000 n 
-0000009488 00000 n 
-0000009658 00000 n 
-0000009821 00000 n 
-0000009985 00000 n 
+0000000658 00000 n 
+0000009404 00000 n 
+0000009531 00000 n 
+0000009674 00000 n 
+0000009827 00000 n 
+0000009975 00000 n 
+0000010126 00000 n 
+0000010295 00000 n 
+0000010465 00000 n 
+0000010628 00000 n 
+0000010792 00000 n 
+0000010882 00000 n 
+0000011064 00000 n 
+0000011245 00000 n 
+0000011427 00000 n 
 trailer
-<</Size 18/Root 1 0 R>>
+<</Size 22/Root 1 0 R>>
 startxref
-10075
+11609
 %%EOF
