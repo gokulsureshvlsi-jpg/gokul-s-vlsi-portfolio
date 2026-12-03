@@ -105,16 +105,19 @@ if(timer)clearTimeout(timer);
 document.documentElement.classList.add('skip');
 document.querySelectorAll('.name span').forEach(function(e){e.style.animationDelay='0s'});
 if(reducedMotion||!image.complete||!image.naturalWidth||!ctx){boot.classList.add('is-closing');return}
-var rect=enter.getBoundingClientRect(),width=rect.width,height=rect.height;
+var rect=enter.getBoundingClientRect(),width=rect.width,height=rect.height,sourceWidth=image.naturalWidth,sourceHeight=image.naturalHeight;
 if(!width||!height){boot.classList.add('is-closing');return}
-var dpr=Math.max(1,Math.min(devicePixelRatio||1,image.naturalWidth/width,image.naturalHeight/height));
+var fit=getComputedStyle(image).objectFit,scale=fit==='cover'?Math.max(width/sourceWidth,height/sourceHeight):Math.min(width/sourceWidth,height/sourceHeight),renderedWidth=sourceWidth*scale,renderedHeight=sourceHeight*scale,destX=(width-renderedWidth)/2,destY=(height-renderedHeight)/2,sourceX=0,sourceY=0,cropWidth=sourceWidth,cropHeight=sourceHeight;
+if(fit==='cover'){sourceX=-destX/scale;sourceY=-destY/scale;cropWidth=width/scale;cropHeight=height/scale;destX=0;destY=0;renderedWidth=width;renderedHeight=height}
+var dpr=Math.max(1,Math.min(devicePixelRatio||1,cropWidth/renderedWidth,cropHeight/renderedHeight));
 canvas.width=Math.round(width*dpr);
 canvas.height=Math.round(height*dpr);
 ctx.setTransform(dpr,0,0,dpr,0,0);
-var cols=Math.max(20,Math.min(36,Math.round(width/32))),rows=Math.round(cols*height/width),tileW=width/cols,tileH=height/rows,pieces=[];
+ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+var cols=Math.max(20,Math.min(36,Math.round(renderedWidth/32))),rows=Math.round(cols*renderedHeight/renderedWidth),tileW=renderedWidth/cols,tileH=renderedHeight/rows,pieces=[];
 for(var row=0;row<rows;row++)for(var col=0;col<cols;col++){
-var x=col*tileW,y=row*tileH,nx=(x+tileW/2)/width-.5,ny=(y+tileH/2)/height-.5,len=Math.hypot(nx,ny)||1;
-pieces.push({x:x,y:y,sx:col*image.naturalWidth/cols,sy:row*image.naturalHeight/rows,sw:image.naturalWidth/cols,sh:image.naturalHeight/rows,vx:nx/len*5+(Math.random()-.5)*2.5,vy:ny/len*5+(Math.random()-.5)*2.5,spin:(Math.random()-.5)*.12,angle:0});
+var x=destX+col*tileW,y=destY+row*tileH,nx=(x+tileW/2-destX)/renderedWidth-.5,ny=(y+tileH/2-destY)/renderedHeight-.5,len=Math.hypot(nx,ny)||1;
+pieces.push({x:x,y:y,sx:sourceX+col*cropWidth/cols,sy:sourceY+row*cropHeight/rows,sw:cropWidth/cols,sh:cropHeight/rows,vx:nx/len*5+(Math.random()-.5)*2.5,vy:ny/len*5+(Math.random()-.5)*2.5,spin:(Math.random()-.5)*.12,angle:0});
 }
 enter.classList.add('is-scattering');
 var start=performance.now(),duration=900;
