@@ -95,12 +95,46 @@ var li=$('#lbi');li.addEventListener('click',function(e){e.stopPropagation();li.
 (function(){
 var boot=document.getElementById('boot'),enter=document.getElementById('welcome-enter');
 if(!boot||!enter)return;
-enter.addEventListener('click',function(){
-if(boot.classList.contains('is-closing'))return;
+var image=enter.querySelector('img'),canvas=enter.querySelector('.welcome-particles');
+if(!image||!canvas)return;
+var ctx=canvas.getContext('2d'),reducedMotion=matchMedia('(prefers-reduced-motion:reduce)').matches,timer=null,started=false;
+function scatter(){
+if(started)return;
+started=true;
+if(timer)clearTimeout(timer);
 document.documentElement.classList.add('skip');
 document.querySelectorAll('.name span').forEach(function(e){e.style.animationDelay='0s'});
-boot.classList.add('is-closing');
+if(reducedMotion||!image.complete||!image.naturalWidth||!ctx){boot.classList.add('is-closing');return}
+var rect=enter.getBoundingClientRect(),width=rect.width,height=rect.height;
+if(!width||!height){boot.classList.add('is-closing');return}
+var dpr=Math.max(1,Math.min(devicePixelRatio||1,image.naturalWidth/width,image.naturalHeight/height));
+canvas.width=Math.round(width*dpr);
+canvas.height=Math.round(height*dpr);
+ctx.setTransform(dpr,0,0,dpr,0,0);
+var cols=Math.max(20,Math.min(36,Math.round(width/32))),rows=Math.round(cols*height/width),tileW=width/cols,tileH=height/rows,pieces=[];
+for(var row=0;row<rows;row++)for(var col=0;col<cols;col++){
+var x=col*tileW,y=row*tileH,nx=(x+tileW/2)/width-.5,ny=(y+tileH/2)/height-.5,len=Math.hypot(nx,ny)||1;
+pieces.push({x:x,y:y,sx:col*image.naturalWidth/cols,sy:row*image.naturalHeight/rows,sw:image.naturalWidth/cols,sh:image.naturalHeight/rows,vx:nx/len*5+(Math.random()-.5)*2.5,vy:ny/len*5+(Math.random()-.5)*2.5,spin:(Math.random()-.5)*.12,angle:0});
+}
+enter.classList.add('is-scattering');
+var start=performance.now(),duration=900;
+function frame(now){
+var progress=Math.min((now-start)/duration,1);
+ctx.clearRect(0,0,width,height);
+pieces.forEach(function(p){
+p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.angle+=p.spin;
+ctx.save();ctx.globalAlpha=1-progress;ctx.translate(p.x+tileW/2,p.y+tileH/2);ctx.rotate(p.angle);
+ctx.drawImage(image,p.sx,p.sy,p.sw,p.sh,-tileW/2,-tileH/2,tileW,tileH);ctx.restore();
 });
+if(progress<1)requestAnimationFrame(frame);
+else{canvas.style.opacity='0';boot.classList.add('is-closing')}
+}
+requestAnimationFrame(frame);
+}
+enter.addEventListener('animationend',function(e){
+if(e.target===enter&&e.animationName==='welcome-reveal'&&!started)timer=setTimeout(scatter,2000);
+});
+enter.addEventListener('click',scatter);
 })();
 ;
 
