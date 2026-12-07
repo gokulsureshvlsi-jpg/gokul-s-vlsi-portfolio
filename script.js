@@ -1,6 +1,6 @@
 (function(){
   var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
-  var mobile=matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches,finePointer=matchMedia('(pointer:fine)').matches,rm=matchMedia('(prefers-reduced-motion:reduce)').matches&&!matchMedia('(pointer:coarse)').matches,root=document.documentElement;
+  var mobile=matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches,finePointer=matchMedia('(pointer:fine)').matches,rm=(matchMedia('(prefers-reduced-motion:reduce)').matches&&!matchMedia('(pointer:coarse)').matches)||mobile,root=document.documentElement;
   var LIVE_ORIGIN='https://gokul-s-vlsi-portfolio.vercel.app/';
 
   function light(){return root.dataset.theme?root.dataset.theme==='light':matchMedia('(prefers-color-scheme:light)').matches}
