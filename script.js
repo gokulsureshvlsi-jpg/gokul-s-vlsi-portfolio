@@ -1,6 +1,6 @@
 (function(){
   var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
-  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches&&!matchMedia('(pointer:coarse)').matches,root=document.documentElement;
   var LIVE_ORIGIN='https://gokul-s-vlsi-portfolio.vercel.app/';
 
   function light(){return root.dataset.theme?root.dataset.theme==='light':matchMedia('(prefers-color-scheme:light)').matches}

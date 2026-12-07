@@ -386,7 +386,7 @@ html,body{background:#fff!important;color:#000!important}body>*:not(.rsm){displa
   .nav-links a{display:block;padding:10px 14px;border-radius:12px;font-size:16px;color:var(--tx)}
   .nav-links a.pill{display:none}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.ty .w,.tys,.recruiter-quote{opacity:1!important;transform:none!important;filter:none!important}.tyl{width:min(320px,70vw)!important}#boot,#mkce-stage,#skip-intro{display:none!important}}
+@media(prefers-reduced-motion:reduce) and (pointer:fine){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.ty .w,.tys,.recruiter-quote{opacity:1!important;transform:none!important;filter:none!important}.tyl{width:min(320px,70vw)!important}#boot,#mkce-stage,#skip-intro{display:none!important}}
 
 /* Index Helpers */
 .chip .pn-i0{--i:0}.chip .pn-i1{--i:1}.chip .pn-i2{--i:2}.chip .pn-i3{--i:3}.chip .pn-i4{--i:4}.chip .pn-i5{--i:5}.chip .pn-i6{--i:6}.chip .pn-i7{--i:7}.chip .pn-i8{--i:8}.chip .pn-i9{--i:9}.chip .pn-i10{--i:10}.chip .pn-i11{--i:11}.chip .pn-i12{--i:12}.chip .pn-i13{--i:13}.chip .pn-i14{--i:14}.chip .pn-i15{--i:15}.chip .pn-i16{--i:16}.chip .pn-i17{--i:17}.chip .pn-i18{--i:18}.chip .pn-i19{--i:19}.chip .pn-i20{--i:20}
