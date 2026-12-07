@@ -2,7 +2,6 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Gokul S is a VLSI Design and Technology student exploring digital design, semiconductors, Verilog HDL and software. Open to internship opportunities.">
 <meta name="author" content="Gokul S">
@@ -19,27 +18,84 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="boot"><div class="bp bl"></div><div class="bp br"></div><button id="welcome-enter" class="welcome-image" type="button" aria-label="Enter the portfolio"><img src="assets/images/welcome-portfolio.png" alt=""><svg class="welcome-traces" viewBox="0 0 1169 461" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M0 39H228L283 94H430L518 182"/><path d="M0 96H247L307 156H464L540 229"/><path d="M0 169H269L316 122H451L538 122"/><path d="M0 217H142L212 147H439L544 147"/><path d="M1169 39H941L886 94H739L651 182"/><path d="M1169 96H922L862 156H705L629 229"/><path d="M1169 169H900L853 122H718L631 122"/><path d="M1169 217H1027L957 147H730L625 147"/></svg><canvas class="welcome-particles" aria-hidden="true"></canvas></button></div>
+
+<!-- STAGE 1: WELCOME IMAGE SCATTERING GATE -->
+<div id="boot">
+  <div class="bp bl"></div>
+  <div class="bp br"></div>
+  <button id="welcome-enter" class="welcome-image" type="button" aria-label="Enter the portfolio">
+    <span class="welcome-pill">✦ Welcome to my portfolio ✦</span>
+    <span class="welcome-hint">Click anywhere to scatter &amp; enter</span>
+    <img id="welcome-img" src="assets/images/welcome-portfolio.png" alt="Welcome to Gokul S VLSI Design and Verification Portfolio">
+    <svg class="welcome-traces" viewBox="0 0 1169 461" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M0 39H228L283 94H430L518 182"/>
+      <path d="M0 96H247L307 156H464L540 229"/>
+      <path d="M0 169H269L316 122H451L538 122"/>
+      <path d="M0 217H142L212 147H439L544 147"/>
+      <path d="M1169 39H941L886 94H739L651 182"/>
+      <path d="M1169 96H922L862 156H705L629 229"/>
+      <path d="M1169 169H900L853 122H718L631 122"/>
+      <path d="M1169 217H1027L957 147H730L625 147"/>
+    </svg>
+    <canvas class="welcome-particles" aria-hidden="true"></canvas>
+  </button>
+</div>
+
+<!-- STAGE 2: MKCE LOGO ROTATE-BLUR ZOOM + GOLDEN SCREEN BLAST -->
+<div id="mkce-stage" aria-hidden="true">
+  <div class="mkce-rays"></div>
+  <div class="mkce-halo"></div>
+  <div class="mkce-card">
+    <div class="mkce-logo-box" id="mkce-logo-box">
+      <img id="mkce-logo-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDZkfTVHBhrwciBDwzE1ONqTVx707BZMGzcG1z6biY4tgRYXHgtC-pgos&s=10" alt="M. Kumarasamy College of Engineering (MKCE) Logo">
+    </div>
+    <p class="mkce-quote">“This is the place where my VLSI journey begins”</p>
+    <span class="mkce-sub">M. Kumarasamy College of Engineering · Karur</span>
+  </div>
+  <div class="mkce-blast"></div>
+</div>
+<button id="skip-intro" type="button" aria-label="Skip intro animation">Skip Intro ⏭</button>
+
+<!-- BACKGROUND PCB CIRCUIT & PARTICLE CANVASES -->
 <canvas id="ckt" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="glow" aria-hidden="true"></div>
 <div class="hz" aria-hidden="true"></div>
-<div id="cur" aria-hidden="true"><i></i><b></b><b></b><b></b><b></b></div><div id="cur2" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"><i></i><b></b><b></b><b></b><b></b></div>
+<div id="cur2" aria-hidden="true"></div>
 <div id="bar"></div>
 <a class="skip-link" href="#main">Skip to content</a>
-<nav><b>Gokul S</b><div><a href="#work">Work</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#certs">Certificates</a><a href="#contact">Contact</a><a class="pill" href="#resume">📄 Resume</a><button id="tg" aria-label="Switch light or dark theme">◐</button></div></nav>
+
+<nav>
+  <b>Gokul S</b>
+  <div class="nav-links" id="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#journey">Journey</a>
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certificates</a>
+    <a href="#contact">Contact</a>
+    <a class="pill" href="#resume">📄 Resume</a>
+  </div>
+  <div class="nav-controls">
+    <a class="pill nav-pill-mobile" href="#resume">📄 Resume</a>
+    <button id="tg" type="button" aria-label="Switch light or dark theme">◐</button>
+    <button id="mnav" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
 <main id="main">
 <section class="hero">
 <div>
-<p class="open"><i></i>Open to Internships · RTL Design · VLSI · Semiconductor</p>
+<p class="open"><i></i>Open to Internships · VLSI Design &amp; Verification · Semiconductor</p>
 <p class="hi">Hello, I’m</p>
 <h1 class="name" id="nm" aria-label="Gokul S">Gokul S</h1>
 <p class="role" id="ty" aria-live="off"></p>
-<p class="lead">B.E. Electronics Engineering (VLSI Design and Technology) student at MKCE, Karur.<br><br>Passionate about digital design, Verilog HDL and semiconductor technologies. Building hands-on experience through RTL development, testbench creation and simulation using ModelSim and Xilinx Vivado.<br><br>Also developing supporting skills in Python, Linux, Git and Generative AI through NxtWave CCBP 4.0 Academy.</p>
+<p class="lead">B.E. Electronics Engineering (VLSI Design and Technology) student at MKCE, Karur.<br><br>Aspiring VLSI Design &amp; Verification Engineer passionate about digital design, Verilog HDL and semiconductor technologies. Building hands-on experience through design, verification testbench creation and simulation using ModelSim and Xilinx Vivado.<br><br>Also developing supporting skills in Python, Linux, Git and Generative AI through NxtWave CCBP 4.0 Academy.</p>
 <div class="cta"><a class="btn p" href="#work" data-m>See my work</a><a class="btn" href="https://www.linkedin.com/in/gokulsureshtech" target="_blank" rel="noopener" data-m>LinkedIn</a><a class="btn" href="https://github.com/gokulsureshvlsi-jpg" target="_blank" rel="noopener" data-m>GitHub</a></div>
 </div>
-<div class="chipw"><div class="stage" id="stage"><div class="p3d" id="p3d"><div class="fr"><img src="assets/images/profile.jpg" alt="Portrait of Gokul S" width="960" height="1200"></div><i class="st star-a"></i><i class="st star-b"></i><i class="st star-c"></i><i class="st star-d"></i></div></div></div>
+<div class="chipw"><div class="stage" id="stage"><div class="p3d" id="p3d"><div class="pl1" aria-hidden="true"></div><div class="pl2" aria-hidden="true"></div><div class="orbit-ring" aria-hidden="true"></div><div class="fr"><img id="profile-img" src="assets/images/profile.jpg" alt="Portrait of Gokul S" width="960" height="1200"></div><div class="gl" aria-hidden="true"></div><i class="st star-a"></i><i class="st star-b"></i><i class="st star-c"></i><i class="st star-d"></i></div></div></div>
 </section>
 
 <section><div class="stats">
@@ -53,8 +109,8 @@
 
 <section id="work"><h2 class="rv">Things I’ve built</h2>
 <div class="grid">
-<div class="rv project-feature" data-a="l"><article class="card big"><div class="sl" id="sl" role="button" tabindex="0" aria-label="Open ASTE project photos"><img class="on" src="assets/images/aste-prototype.jpg" alt="ASTE hardware prototype"><img src="assets/images/aste-block-diagram.jpg" alt="ASTE block diagram"></div><span class="tag">Published patent · Inventor</span><h3><span class="n">01</span>Adaptive Chip for Sensor Trust Evaluation</h3><p>Can you trust a sensor that looks fine? Our Design Thinking project gives every sensor its own trust score and raises an alert when one looks unreliable.</p><ul class="pts"><li>An Arduino Nano prototype reads DHT11, MQ-2 and LDR sensors</li><li>A red LED and buzzer fire when any trust score falls below 85%</li><li>Application No. 202641130562 A, published 6 Nov 2026</li><li>One of the inventors, together with Karthik G and Kaviprasath G, guided by Dr. P. Sakthi</li></ul><div class="tags"><span>Arduino Nano</span><span>Sensors</span><span>Next: VLSI chip</span></div></article></div>
-<div class="rv" data-a="l"><article class="card"><h3><span class="n">02</span>4-bit ALU and MUX designs</h3><p>RTL and testbenches for a 4-bit ALU, a 4-to-1 MUX and a 2-to-1 MUX.</p><ul class="pts"><li>Written and simulated in ModelSim</li></ul><div class="tags"><span>Verilog HDL</span><span>ModelSim</span></div></article></div>
+<div class="rv project-feature" data-a="l"><article class="card big"><div class="sl" id="sl" role="button" tabindex="0" aria-label="Open ASTE project photos"><img id="proto-img" class="on" src="assets/images/aste-prototype.jpg" alt="ASTE hardware prototype"><img id="diag-img" src="assets/images/aste-block-diagram.jpg" alt="ASTE block diagram"></div><span class="tag">Published patent · Inventor</span><h3><span class="n">01</span>Adaptive Chip for Sensor Trust Evaluation</h3><p>Can you trust a sensor that looks fine? Our Design Thinking project gives every sensor its own trust score and raises an alert when one looks unreliable.</p><ul class="pts"><li>An Arduino Nano prototype reads DHT11, MQ-2 and LDR sensors</li><li>A red LED and buzzer fire when any trust score falls below 85%</li><li>Application No. 202641130562 A, published 6 Nov 2026</li><li>One of the inventors, together with Karthik G and Kaviprasath G, guided by Dr. P. Sakthi</li></ul><div class="tags"><span>Arduino Nano</span><span>Sensors</span><span>Next: VLSI chip</span></div></article></div>
+<div class="rv" data-a="l"><article class="card"><h3><span class="n">02</span>4-bit ALU and MUX designs</h3><p>Design and verification testbenches for a 4-bit ALU, a 4-to-1 MUX and a 2-to-1 MUX.</p><ul class="pts"><li>Written and simulated in ModelSim</li></ul><div class="tags"><span>Verilog HDL</span><span>ModelSim</span></div></article></div>
 <div class="rv" data-a="z"><article class="card"><h3><span class="n">03</span>Smart File Organizer</h3><p>A desktop app that sorts files into categories and finds duplicates.</p><ul class="pts"><li>Duplicate detection with SHA-256 hashing</li><li>JavaFX interface, Java 21, Maven</li></ul><div class="tags"><span>JavaFX</span><span>Java 21</span><span>Maven</span></div><a href="https://github.com/gokulsureshvlsi-jpg/Smart-File-Organizer" target="_blank" rel="noopener">GitHub</a></article></div>
 <div class="rv" data-a="r"><article class="card"><h3><span class="n">04</span>Voice Notes AI</h3><p>Upload a recording and get notes you can use.</p><ul class="pts"><li>Transcript, summary, action items and key points</li><li>Powered by the Gemini API</li></ul><div class="tags"><span>Python</span><span>Streamlit</span><span>Gemini API</span></div><a href="https://github.com/gokulsureshvlsi-jpg/voice-notes-ai" target="_blank" rel="noopener">GitHub</a></article></div>
 </div></section>
@@ -65,7 +121,7 @@
 <div class="two"><div class="rv" data-a="l"><h3>Right now</h3><ul class="pts"><li>Building fundamentals in digital electronics and Verilog HDL</li><li>Learning Linux, Git, Python and AI with NxtWave CCBP 4.0</li><li>Learning Vivado</li><li>Preparing an IEEE research paper</li></ul></div><div class="rv" data-a="r"><h3>Working toward</h3><ul class="pts"><li>Cadence, Synopsys and Siemens EDA tools</li><li>VLSI and semiconductor hackathons</li><li>More VLSI projects</li><li>Publishing IEEE research papers</li></ul></div></div></div><div class="chipw rv" data-a="z"><svg class="chip" id="chip" viewBox="0 0 360 360" role="img" aria-label="Animated microchip. Click it for a surprise."><defs><linearGradient id="pkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34343c"/><stop offset="1" stop-color="#0d0d10"/></linearGradient><linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a0f18"/><stop offset="1" stop-color="#14080a"/></linearGradient><pattern id="gr" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#ff4757" stroke-opacity=".22" stroke-width=".6"/></pattern></defs><path class="tr" d="M131 48V22H8"/><path class="tr" d="M229 48V22H352"/><path class="tr" d="M159 312V338H8"/><path class="tr" d="M201 312V338H352"/><path class="tr" d="M48 145 H22 V340"/><path class="tr" d="M312 215 H338 V20"/><rect class="pk" x="70" y="70" width="220" height="220" rx="14"/><rect class="pn pn-i0" x="99" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i3" x="99" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i6" x="48" y="99" width="22" height="8" rx="1.5"/><rect class="pn pn-i9" x="290" y="99" width="22" height="8" rx="1.5"/><rect class="pn pn-i1" x="113" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i4" x="113" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i7" x="48" y="113" width="22" height="8" rx="1.5"/><rect class="pn pn-i10" x="290" y="113" width="22" height="8" rx="1.5"/><rect class="pn pn-i2" x="127" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i5" x="127" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i8" x="48" y="127" width="22" height="8" rx="1.5"/><rect class="pn pn-i11" x="290" y="127" width="22" height="8" rx="1.5"/><rect class="pn pn-i3" x="141" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i6" x="141" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i9" x="48" y="141" width="22" height="8" rx="1.5"/><rect class="pn pn-i12" x="290" y="141" width="22" height="8" rx="1.5"/><rect class="pn pn-i4" x="155" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i7" x="155" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i10" x="48" y="155" width="22" height="8" rx="1.5"/><rect class="pn pn-i13" x="290" y="155" width="22" height="8" rx="1.5"/><rect class="pn pn-i5" x="169" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i8" x="169" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i11" x="48" y="169" width="22" height="8" rx="1.5"/><rect class="pn pn-i14" x="290" y="169" width="22" height="8" rx="1.5"/><rect class="pn pn-i6" x="183" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i9" x="183" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i12" x="48" y="183" width="22" height="8" rx="1.5"/><rect class="pn pn-i15" x="290" y="183" width="22" height="8" rx="1.5"/><rect class="pn pn-i7" x="197" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i10" x="197" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i13" x="48" y="197" width="22" height="8" rx="1.5"/><rect class="pn pn-i16" x="290" y="197" width="22" height="8" rx="1.5"/><rect class="pn pn-i8" x="211" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i11" x="211" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i14" x="48" y="211" width="22" height="8" rx="1.5"/><rect class="pn pn-i17" x="290" y="211" width="22" height="8" rx="1.5"/><rect class="pn pn-i9" x="225" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i12" x="225" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i15" x="48" y="225" width="22" height="8" rx="1.5"/><rect class="pn pn-i18" x="290" y="225" width="22" height="8" rx="1.5"/><rect class="pn pn-i10" x="239" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i13" x="239" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i16" x="48" y="239" width="22" height="8" rx="1.5"/><rect class="pn pn-i19" x="290" y="239" width="22" height="8" rx="1.5"/><rect class="pn pn-i11" x="253" y="48" width="8" height="22" rx="1.5"/><rect class="pn pn-i14" x="253" y="290" width="8" height="22" rx="1.5"/><rect class="pn pn-i17" x="48" y="253" width="22" height="8" rx="1.5"/><rect class="pn pn-i20" x="290" y="253" width="22" height="8" rx="1.5"/><circle cx="88" cy="88" r="4.5" fill="rgba(255,255,255,.55)"/><rect class="die" x="105" y="105" width="150" height="150" rx="8"/><rect x="105" y="105" width="150" height="150" rx="8" fill="url(#gr)"/><rect class="blk blk-i0" x="117" y="117" width="36" height="36" rx="4"/><rect class="blk blk-i1" x="163" y="117" width="36" height="36" rx="4"/><rect class="blk blk-i2" x="209" y="117" width="36" height="36" rx="4"/><rect class="blk blk-i3" x="117" y="163" width="36" height="36" rx="4"/><rect class="blk blk-i4" x="163" y="163" width="36" height="36" rx="4"/><rect class="blk blk-i5" x="209" y="163" width="36" height="36" rx="4"/><rect class="blk blk-i6" x="117" y="209" width="36" height="36" rx="4"/><rect class="blk blk-i7" x="163" y="209" width="36" height="36" rx="4"/><rect class="blk blk-i8" x="209" y="209" width="36" height="36" rx="4"/><text class="mk" x="180" y="277" text-anchor="middle">VLSI  2026</text></svg></div></div></section>
 
 <section id="journey"><h2 class="rv">The journey so far</h2>
-<div class="tl"><div class="rv" data-a="l"><small>Jan 2026</small><p>Masterclass on building job-ready skills in the AI era, with the CTO of Praja App.</p></div><div class="rv" data-a="l"><small>Feb 2026</small><p>AI and Robotic Process Automation workshop with NxtWave.</p></div><div class="rv" data-a="l"><small>Mar 2026</small><p>Startup ecosystem podcast with the founder of The Funding Office.</p></div><div class="rv" data-a="l"><small>May 2026</small><p>Built an MVP using Lovable.dev, Supabase and Leonardo AI.</p></div><div class="rv" data-a="l"><small>Jul 2026</small><p>Finished the AI plus Product Thinking project, the Amazon SDE II podcast and two UNICEF YuWaah courses.</p></div><div class="rv" data-a="l"><small>Jul to Oct 2026</small><p>NPTEL Fundamentals of Artificial Intelligence from IIT Guwahati, Elite certificate.</p></div><div class="rv" data-a="l"><small>Sep 2026</small><p>Design-A-thon at KPR Institute and the Viksit Bharat Young Leaders Dialogue quiz.</p></div><div class="rv" data-a="l"><small>16 Oct 2026</small><p>Secured second position in the project presentation at EXPO FEST 2026, MKCE.</p></div><div class="rv" data-a="l"><small>2026</small><p>Best Award in the Evoriea Skills training program at MKCE.</p></div><div class="rv" data-a="l"><small>Nov 2026</small><p>Finished the Debugging Logic and Number Logic challenges at Code Galatta, and took three MY Bharat quizzes on the Constitution, the Olympics and salt.</p></div><div class="rv" data-a="l"><small>10 to 14 Nov 2026</small><p>Completed the VLSI for Beginners course from NIELIT Calicut, under the Chips to Startup Programme.</p></div><div class="rv" data-a="l"><small>29 Nov 2026</small><p>Completed the Introduction to Semiconductors micro-learning course from Intel, the India Semiconductor Mission and MeitY.</p></div><div class="rv" data-a="l"><small>30 Nov 2026</small><p>Completed the Verilog HDL Hands On course from Maven Silicon, Bangalore.</p></div><div class="rv" data-a="l"><small>6 Nov 2026</small><p>Our sensor trust chip patent application was published in India, and I am one of the inventors.</p></div></div></section>
+<div class="tl" id="tl"><div class="tl-progress" id="tl-progress" aria-hidden="true"></div><div class="rv" data-a="l"><small>Jan 2026</small><p>Masterclass on building job-ready skills in the AI era, with the CTO of Praja App.</p></div><div class="rv" data-a="l"><small>Feb 2026</small><p>AI and Robotic Process Automation workshop with NxtWave.</p></div><div class="rv" data-a="l"><small>Mar 2026</small><p>Startup ecosystem podcast with the founder of The Funding Office.</p></div><div class="rv" data-a="l"><small>May 2026</small><p>Built an MVP using Lovable.dev, Supabase and Leonardo AI.</p></div><div class="rv" data-a="l"><small>Jul 2026</small><p>Finished the AI plus Product Thinking project, the Amazon SDE II podcast and two UNICEF YuWaah courses.</p></div><div class="rv" data-a="l"><small>Jul to Oct 2026</small><p>NPTEL Fundamentals of Artificial Intelligence from IIT Guwahati, Elite certificate.</p></div><div class="rv" data-a="l"><small>Sep 2026</small><p>Design-A-thon at KPR Institute and the Viksit Bharat Young Leaders Dialogue quiz.</p></div><div class="rv" data-a="l"><small>16 Oct 2026</small><p>Secured second position in the project presentation at EXPO FEST 2026, MKCE.</p></div><div class="rv" data-a="l"><small>2026</small><p>Best Award in the Evoriea Skills training program at MKCE.</p></div><div class="rv" data-a="l"><small>Nov 2026</small><p>Finished the Debugging Logic and Number Logic challenges at Code Galatta, and took three MY Bharat quizzes on the Constitution, the Olympics and salt.</p></div><div class="rv" data-a="l"><small>10 to 14 Nov 2026</small><p>Completed the VLSI for Beginners course from NIELIT Calicut, under the Chips to Startup Programme.</p></div><div class="rv" data-a="l"><small>29 Nov 2026</small><p>Completed the Introduction to Semiconductors micro-learning course from Intel, the India Semiconductor Mission and MeitY.</p></div><div class="rv" data-a="l"><small>30 Nov 2026</small><p>Completed the Verilog HDL Hands On course from Maven Silicon, Bangalore.</p></div><div class="rv" data-a="l"><small>6 Nov 2026</small><p>Our sensor trust chip patent application was published in India, and I am one of the inventors.</p></div></div></section>
 
 <section id="skills"><h2 class="rv">Skills and what’s next</h2><div class="grid"><div class="rv" data-a="z"><article class="card"><h3>Hardware and design</h3><div class="tags"><span>Verilog HDL (coursework)</span><span>ModelSim</span><span>Vivado (learning)</span><span>Digital Electronics</span><span>Arduino (basics)</span></div></article></div><div class="rv" data-a="z"><article class="card"><h3>Programming</h3><div class="tags"><span>Python</span><span>Java (basics)</span></div></article></div><div class="rv" data-a="z"><article class="card"><h3>Tools</h3><div class="tags"><span>Linux</span><span>Git and GitHub</span><span>Streamlit</span><span>JavaFX</span></div></article></div><div class="rv" data-a="z"><article class="card"><h3>AI</h3><div class="tags"><span>AI fundamentals</span><span>Gemini API</span></div></article></div><div class="rv" data-a="z"><article class="card"><h3>Next on my list</h3><div class="tags"><span>Cadence</span><span>Synopsys</span><span>Siemens EDA</span></div></article></div></div></section>
 
@@ -74,24 +130,40 @@
 <section class="ct" id="contact"><h2 class="rv">Let’s talk chips</h2>
 <p class="rv">I’m looking for internships in VLSI design, semiconductors or software development. Say hello by email, phone or LinkedIn.</p>
 <div class="cta rv"><a class="btn p" href="https://mail.google.com/mail/?view=cm&fs=1&to=gokulsuresh.vlsi@gmail.com" target="_blank" rel="noopener" data-m>✉ gokulsuresh.vlsi@gmail.com</a><a class="btn" href="tel:+917558123726" data-m>📞 +91 7558123726</a><a class="btn" href="https://www.linkedin.com/in/gokulsureshtech" target="_blank" rel="noopener" data-m>LinkedIn</a><a class="btn" href="https://github.com/gokulsureshvlsi-jpg" target="_blank" rel="noopener" data-m>Browse my GitHub</a></div></section>
-<section class="hire" id="hire"><div class="hm rv" data-a="z"><div class="hr" aria-hidden="true"><i></i><i></i><i></i></div><p class="hs">Ready to build the next chip with you</p><h2 class="hh">Hire Me</h2><p class="hp">VLSI Design and Technology student looking for an internship. Write or call and I’ll reply quickly.</p><div class="cta hire-actions"><button class="btn p hb" id="hbtn" type="button" data-m>Hire Gokul</button><a class="btn" href="tel:+917558123726" data-m>Call +91 7558123726</a></div></div></section>
-<section class="ty" id="thanks"><div class="rv" data-a="z"><svg class="tyc" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="22" y="22" width="40" height="40" rx="5"/><path d="M33 43l7 7 13-14" stroke-width="4"/><path d="M32 22V8M42 22V8M52 22V8M32 62v14M42 62v14M52 62v14M22 32H8M22 42H8M22 52H8M62 32h14M62 42h14M62 52h14"/></svg><p class="tyh" aria-label="Thank you for visiting my portfolio"><span class="w w-i0">Thank</span> <span class="w w-i1">you</span> <span class="w w-i2">for</span> <span class="w w-i3">visiting</span> <span class="w w-i4">my</span> <span class="w w-i5">portfolio</span> </p><p class="tys">Have a great day. I’d love to build something together.</p><span class="tyl"></span></div></section>
-</main><div class="hf" id="hf" hidden><form id="hfm"><h3>Hire Gokul</h3><p>Send your details here. Your enquiry will reach my inbox without opening an email app.</p><input type="hidden" name="access_key" value="c1e16856-fdb2-47b3-9062-bacc394090e1"><input type="hidden" name="subject" value="New hiring enquiry from portfolio"><input type="hidden" name="from_name" value="Portfolio hire form"><input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><input id="hn" name="name" aria-label="Your name" placeholder="Your name" required autocomplete="name"><input id="he" name="email" type="email" aria-label="Your email" placeholder="Your email" required autocomplete="email"><input id="hc" name="company" aria-label="Company (optional)" placeholder="Company (optional)" autocomplete="organization"><textarea id="hm" name="message" rows="3" aria-label="Message (optional)" placeholder="Message (optional)"></textarea><p class="form-status" id="hire-status" role="status" aria-live="polite" hidden></p><div class="row"><button class="btn p" id="hg" type="submit">Send enquiry</button><button class="btn" id="hq" type="button">Cancel</button></div></form></div>
 
+<section class="hire" id="hire"><div class="hm rv" data-a="z"><div class="hr" aria-hidden="true"><i></i><i></i><i></i></div><p class="hs">Ready to build the next chip with you</p><h2 class="hh">Hire Me</h2><p class="hp">VLSI Design and Technology student looking for an internship. Write or call and I’ll reply quickly.</p><div class="cta hire-actions"><button class="btn p hb" id="hbtn" type="button" data-m>Hire Gokul</button><a class="btn" href="tel:+917558123726" data-m>Call +91 7558123726</a></div></div></section>
+
+<section class="ty" id="thanks"><div class="rv" data-a="z"><svg class="tyc" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="22" y="22" width="40" height="40" rx="5"/><path d="M33 43l7 7 13-14" stroke-width="4"/><path d="M32 22V8M42 22V8M52 22V8M32 62v14M42 62v14M52 62v14M22 32H8M22 42H8M22 52H8M62 32h14M62 42h14M62 52h14"/></svg><p class="tyh" aria-label="Thank you for visiting my portfolio"><span class="w w-i0">Thank</span> <span class="w w-i1">you</span> <span class="w w-i2">for</span> <span class="w w-i3">visiting</span> <span class="w w-i4">my</span> <span class="w w-i5">portfolio</span> </p><p class="tys">Have a great day. I’d love to build something together.</p><blockquote class="recruiter-quote">“Every great silicon chip begins with disciplined architecture, rigorous verification, and an engineer who refuses to stop learning.”<br><strong>— Gokul S · Aspiring VLSI Design &amp; Verification Engineer</strong></blockquote><span class="tyl"></span></div></section>
+</main>
+
+<!-- HIRE FORM MODAL -->
+<div class="hf" id="hf" hidden><form id="hfm"><h3>Hire Gokul</h3><p>Send your details here. Your enquiry will reach my inbox without opening an email app.</p><input type="hidden" name="access_key" value="c1e16856-fdb2-47b3-9062-bacc394090e1"><input type="hidden" name="subject" value="New hiring enquiry from portfolio"><input type="hidden" name="from_name" value="Portfolio hire form"><input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><input id="hn" name="name" aria-label="Your name" placeholder="Your name" required autocomplete="name"><input id="he" name="email" type="email" aria-label="Your email" placeholder="Your email" required autocomplete="email"><input id="hc" name="company" aria-label="Company (optional)" placeholder="Company (optional)" autocomplete="organization"><textarea id="hm" name="message" rows="3" aria-label="Message (optional)" placeholder="Message (optional)"></textarea><p class="form-status" id="hire-status" role="status" aria-live="polite" hidden></p><div class="row"><button class="btn p" id="hg" type="submit">Send enquiry</button><button class="btn" id="hq" type="button">Cancel</button></div></form></div>
+
+<!-- RESUME MODAL (ONLY ATS-FRIENDLY RESUME DOWNLOAD BUTTON) -->
 <div class="rsm" id="rsm" hidden><div class="rin">
-<div class="cta noprint resume-actions"><a class="btn" href="#">Back to portfolio</a><a class="btn p" id="dr" href="Gokul_S_Resume.pdf" download="Gokul_S_Resume.pdf">⬇ Download Resume PDF</a></div>
+<div class="cta noprint resume-actions">
+  <button class="btn" id="resume-back" type="button">← Back to portfolio</button>
+  <a class="btn p" id="dr-ats" href="Gokul S_Resume_6.pdf" download="Gokul_S_Resume_ATS.pdf">⬇ Download ATS Friendly Resume</a>
+  <button class="btn" id="resume-print" type="button">🖨 Print / Save PDF</button>
+</div>
 <article class="paper" id="resume-paper">
 <header class="resume-header">
 <h1>Gokul S</h1>
 <p class="resume-role">B.E. Electronics Engineering (VLSI Design and Technology) | Aspiring VLSI Design Intern</p>
 <div class="resume-contact">
-<p>gokulsuresh.vlsi@gmail.com | +91 7558123726 | Karur, Tamil Nadu, India</p>
+  <span class="resume-item"><svg class="r-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="currentColor"/><path d="M2 4l6 4.6L14 4" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="mailto:gokulsuresh.vlsi@gmail.com">gokulsuresh.vlsi@gmail.com</a></span>
+  <span class="resume-item"><svg class="r-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 2.2h2.4l1.1 3-1.5 1.2a8.5 8.5 0 0 0 4.4 4.4l1.2-1.5 3 1.1v2.4a1.3 1.3 0 0 1-1.4 1.3C6.8 13.7 2.3 9.2 1.9 3.6a1.3 1.3 0 0 1 1.3-1.4z" fill="currentColor"/></svg><span>+91 7558123726</span></span>
+  <span class="resume-item"><svg class="r-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5A4.5 4.5 0 0 0 8 1.5zm0 6.1a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z" fill="currentColor"/></svg><span>Karur, Tamil Nadu, India</span></span>
 </div>
-<p class="resume-links"><a href="https://www.linkedin.com/in/gokulsureshtech">linkedin.com/in/gokulsureshtech</a> | <a href="https://github.com/gokulsureshvlsi-jpg">github.com/gokulsureshvlsi-jpg</a> | <a href="https://gokul-s-vlsi-portfolio.vercel.app">gokul-s-vlsi-portfolio.vercel.app</a></p>
+<div class="resume-links">
+  <span class="resume-item"><svg class="r-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2.2" fill="currentColor"/><text x="8" y="11.6" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="9.2">in</text></svg><a href="https://www.linkedin.com/in/gokulsureshtech">linkedin.com/in/gokulsureshtech</a></span>
+  <span class="resume-item"><svg class="r-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.2a6.8 6.8 0 0 0-2.15 13.25c.34.06.46-.15.46-.33v-1.28c-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.61 1.04 1.6.74 1.99.57.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.7a6.47 6.47 0 0 1 3.38 0c1.29-.88 1.86-.7 1.86-.7.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.33.24.21.46.62.46 1.26v1.86c0 .18.12.39.47.33A6.8 6.8 0 0 0 8 1.2z"/></svg><a href="https://github.com/gokulsureshvlsi-jpg">github.com/gokulsureshvlsi-jpg</a></span>
+  <span class="resume-item"><svg class="r-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="currentColor"/><ellipse cx="8" cy="8" rx="2.7" ry="6.1" fill="none" stroke="#ffffff" stroke-width="1.1"/><line x1="1.9" y1="6.1" x2="14.1" y2="6.1" stroke="#ffffff" stroke-width="1"/><line x1="1.9" y1="9.9" x2="14.1" y2="9.9" stroke="#ffffff" stroke-width="1"/></svg><a href="https://gokul-s-vlsi-portfolio.vercel.app">gokul-s-vlsi-portfolio.vercel.app</a></span>
+</div>
 </header>
 <section class="resume-section"><h2>Professional Summary</h2><p>Second-year B.E. Electronics Engineering (VLSI Design and Technology) student at M. Kumarasamy College of Engineering with hands-on experience in Verilog HDL, RTL design, testbench development and ModelSim simulation, a published patent application, and projects in Python and Java. Seeking an internship in VLSI design, semiconductor design, or software development.</p></section>
 <section class="resume-section"><h2>Education</h2>
-<div class="resume-entry"><div class="resume-entry-head"><strong>M. Kumarasamy College of Engineering (MKCE), Karur, Tamil Nadu, India</strong><time>2025 - 2029</time></div><p>Bachelor of Engineering (B.E.) in Electronics Engineering (VLSI Design and Technology)</p><p><em>Current CGPA: 7.86 (through Semester 2)</em></p></div>
+<div class="resume-entry"><div class="resume-entry-head"><strong>M. Kumarasamy College of Engineering (MKCE), Karur, Tamil Nadu, India</strong><time>2025 - 2029</time></div><p>Bachelor of Engineering (B.E.) in Electronics Engineering (VLSI Design and Technology)</p><p>Current CGPA: 7.86 (through Semester 2)</p></div>
 <div class="resume-entry"><div class="resume-entry-head"><strong>Tiruppur District Government Higher Secondary School, Udumalpet, Tamil Nadu, India</strong><time>July 2025</time></div><p>Higher Secondary Examination (HSE +2) | 84%</p></div>
 <div class="resume-entry"><div class="resume-entry-head"><strong>Government Higher Secondary School, Kethanur, Tamil Nadu, India</strong><time>April 2023</time></div><p>Secondary School Leaving Certificate (SSLC) | 85.2%</p></div>
 </section>
@@ -115,23 +187,23 @@
 <p>• Built a Python and Streamlit app that transcribes audio and generates summaries, action items, and key points using the Gemini API.</p>
 </section>
 <section class="resume-section"><h2>Certifications</h2><div class="resume-certifications">
-<div class="resume-entry"><div class="resume-entry-head"><span>Verilog HDL - Hands On - Maven Silicon, Bangalore. Online course.</span><time>30 Nov 2026</time></div></div>
-<div class="resume-entry"><div class="resume-entry-head"><span>VLSI for Beginners - NIELIT Calicut, Chips to Startup Programme (MeitY). 5-day online course.</span><time>10 to 14 Nov 2026</time></div></div>
-<div class="resume-entry"><div class="resume-entry-head"><span>Introduction to Semiconductors - Intel, India Semiconductor Mission and MeitY. Micro-learning course.</span><time>29 Nov 2026</time></div></div>
-<div class="resume-entry"><div class="resume-entry-head"><span>Fundamentals of Artificial Intelligence - NPTEL, IIT Guwahati. Elite certificate.</span><time>Jul to Oct 2026</time></div></div>
-<div class="resume-entry"><div class="resume-entry-head"><span>NxtWave CCBP 4.0 Academy - Linux, Git/GitHub, Python</span><time>In progress</time></div></div>
+<div class="resume-entry"><div class="resume-entry-head"><span><strong>Verilog HDL - Hands On</strong> - Maven Silicon, Bangalore. Online course.</span><time>30 Nov 2026</time></div></div>
+<div class="resume-entry"><div class="resume-entry-head"><span><strong>VLSI for Beginners</strong> - NIELIT Calicut, Chips to Startup Programme (MeitY). 5-day online course.</span><time>10 to 14 Nov 2026</time></div></div>
+<div class="resume-entry"><div class="resume-entry-head"><span><strong>Introduction to Semiconductors</strong> - Intel, India Semiconductor Mission and MeitY. Micro-learning course.</span><time>29 Nov 2026</time></div></div>
+<div class="resume-entry"><div class="resume-entry-head"><span><strong>Fundamentals of Artificial Intelligence</strong> - NPTEL, IIT Guwahati. Elite certificate.</span><time>Jul to Oct 2026</time></div></div>
+<div class="resume-entry"><div class="resume-entry-head"><span><strong>NxtWave CCBP 4.0 Academy</strong> - Linux, Git/GitHub, Python</span><time>In progress</time></div></div>
 </div></section>
 <section class="resume-section"><h2>Achievements</h2>
-<div class="resume-entry"><div class="resume-entry-head"><span>Second Prize, Project Presentation (EXPO FEST 2026) - Dept. of ECE and EE (VLSI Design and Technology), MKCE</span><time>16 Oct 2026</time></div></div>
-<div class="resume-entry"><div class="resume-entry-head"><span>Best Award 2026 - Evoriea Skills training program, MKCE</span><time>2026</time></div></div>
+<div class="resume-entry"><div class="resume-entry-head"><span><strong>Second Prize, Project Presentation (EXPO FEST 2026)</strong> - Dept. of ECE and EE (VLSI Design and Technology), MKCE</span><time>16 Oct 2026</time></div></div>
+<div class="resume-entry"><div class="resume-entry-head"><span><strong>Best Award 2026</strong> - Evoriea Skills training program, MKCE</span><time>2026</time></div></div>
 <div class="resume-entry"><div class="resume-entry-head"><span>Named inventor on published patent application No. 202641130562 A</span><time>Nov 2026</time></div></div>
 </section>
 </article></div></div>
+
+<!-- IMAGE LIGHTBOX VIEWER -->
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer"><button class="lbn lp" type="button" aria-label="Previous">&#8249;</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption><button class="btn lbdl" id="dlc" type="button">⬇ Download this image (PDF)</button></figure><button class="lbn ln" type="button" aria-label="Next">&#8250;</button><button class="lbx" type="button" aria-label="Close">&#215;</button></div>
+
 <footer>Still learning, still building.</footer>
-
-
-
 
 <script src="script.js" defer></script>
 </body>
