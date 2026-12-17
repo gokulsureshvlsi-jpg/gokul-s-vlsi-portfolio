@@ -1,6 +1,6 @@
 (function(){
   var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
-  var mobile=matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,lowMotion=rm,root=document.documentElement;
+  var mobile=matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches,rm=false,lowMotion=false,root=document.documentElement;
   var LIVE_ORIGIN='https://gokul-s-vlsi-portfolio.vercel.app/';
 
   function light(){return root.dataset.theme?root.dataset.theme==='light':matchMedia('(prefers-color-scheme:light)').matches}
@@ -105,7 +105,7 @@
     }
   }
   buildStarSprites();
-  function size(){var d=Math.min(devicePixelRatio||1,mobile?1.25:1.5);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);var n=Math.min(36,Math.max(14,W*H/45000|0));S=S.filter(function(p){return p.l});while(S.length<n)S.push(mk())}
+  function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,mobile?1.25:1.5);W=Math.min(Math.round(r.width||innerWidth),2560);H=Math.min(Math.round(r.height||innerHeight),2560);cv.width=Math.min(Math.round(W*d),4096);cv.height=Math.min(Math.round(H*d),4096);cx.setTransform(d,0,0,d,0,0);var n=Math.min(36,Math.max(14,W*H/45000|0));S=S.filter(function(p){return p.l});while(S.length<n)S.push(mk())}
   function mk(x,y,k){var a=Math.random()*6.28,v=k?(k===2?.4+Math.random()*1.6:1+Math.random()*6):Math.random()*.35+.05,ci=Math.random()*4|0;return{x:x==null?Math.random()*W:x,y:y==null?Math.random()*H:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(k?0:.12),r:k===2?.5+Math.random()*.9:k?1+Math.random()*2:1+Math.random()*3.6,p:Math.random()*6.28,t:.02+Math.random()*.05,ci:ci,k:k||0,l:k?1:0}}
   function draw(now,step){
     cx.clearRect(0,0,W,H);
@@ -181,9 +181,9 @@
   $('#mq').innerHTML=K.concat(K).map(function(k){return'<span>'+k+'</span>'}).join('');
 
   /* IntersectionObserver + Safeguard Reveal */
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');io.unobserve(t);var n=t.querySelector('.num');if(n){var T=+n.dataset.n;if(rm){n.textContent=T;return}var start=0,t0=performance.now();(function f(now){var p=Math.min((now-t0)/1600,1);n.textContent=Math.round(start+(T-start)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}})},{threshold:.08});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');io.unobserve(t);var n=t.querySelector('.num');if(n){var T=+n.dataset.n;if(rm){n.textContent=T;return}var start=0,t0=performance.now();(function f(now){var p=Math.min((now-t0)/1600,1);n.textContent=Math.round(start+(T-start)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}})},{threshold:.01,rootMargin:'0px 0px -10px 0px'});
   $$('.rv').forEach(function(el,i){el.style.setProperty('--d',(i%4)*.08+'s');io.observe(el)});
-  function revealInView(){$$('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight+60)el.classList.add('in')})}
+  function revealInView(){$$('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight+80&&r.bottom>-40)el.classList.add('in')})}
   setTimeout(revealInView,800);
 
   /* 3D Card & Stat Tilt (Mouse Hover + Touch Equivalent) */
@@ -361,24 +361,17 @@
         var pct=Math.max(0,Math.min(1,(innerHeight*0.62-r.top)/Math.max(1,r.height)));
         tlProg.style.height=(pct*100).toFixed(1)+'%';
       }
+      revealInView();
     });
   },{passive:true});
 
-  /* Offscreen Animation Pausing (Saves GPU When Scrolled Away) */
-  if('IntersectionObserver' in window&&!lowMotion){
-    var offObs=new IntersectionObserver(function(es){
-      es.forEach(function(e){e.target.classList.toggle('is-offscreen',!e.isIntersecting)});
-    },{rootMargin:'220px 0px'});
-    $$('.mq,.cm,#about .chipw,#journey,#hire,#thanks,main h2').forEach(function(el){offObs.observe(el)});
-  }
-
   /* PCB Circuit Background Canvas (#ckt) with Cached Static Layer */
-  var ck=$('#ckt'),cc=ck.getContext('2d'),ckStatic=document.createElement('canvas'),ckStaticCtx=ckStatic.getContext('2d'),TR=[],lt=0,cktDpr=1;
+  var ck=$('#ckt'),cc=ck.getContext('2d'),ckStatic=document.createElement('canvas'),ckStaticCtx=ckStatic.getContext('2d'),TR=[],lt=0,cktDpr=1,cktW=0,cktH=0;
   function buildCktStatic(){
     if(!ck.width||!ck.height)return;
     ckStatic.width=ck.width;ckStatic.height=ck.height;
     ckStaticCtx.setTransform(cktDpr,0,0,cktDpr,0,0);
-    ckStaticCtx.clearRect(0,0,innerWidth,innerHeight);
+    ckStaticCtx.clearRect(0,0,cktW,cktH);
     ckStaticCtx.lineJoin='round';ckStaticCtx.lineCap='round';
     ckStaticCtx.strokeStyle=ckStaticCtx.fillStyle=P[1];
     TR.forEach(function(t){
@@ -392,13 +385,17 @@
     ckStaticCtx.globalAlpha=1;
   }
   function cinit(){
+    var r=ck.getBoundingClientRect();
     cktDpr=Math.min(devicePixelRatio||1,mobile?1.25:1.5);
-    ck.width=innerWidth*cktDpr;ck.height=innerHeight*cktDpr;
+    cktW=Math.min(Math.round(r.width||innerWidth),2560);
+    cktH=Math.min(Math.round(r.height||innerHeight),2560);
+    ck.width=Math.min(Math.round(cktW*cktDpr),4096);
+    ck.height=Math.min(Math.round(cktH*cktDpr),4096);
     cc.setTransform(cktDpr,0,0,cktDpr,0,0);
     TR=[];
-    var n=Math.max(12,Math.min(34,innerWidth*innerHeight/52000|0)),g=40;
+    var n=Math.max(12,Math.min(34,cktW*cktH/52000|0)),g=40;
     for(var i=0;i<n;i++){
-      var x=Math.round(Math.random()*innerWidth/g)*g,y=Math.round(Math.random()*innerHeight/g)*g,pt=[[x,y]],hz=Math.random()<.5,L=0;
+      var x=Math.round(Math.random()*cktW/g)*g,y=Math.round(Math.random()*cktH/g)*g,pt=[[x,y]],hz=Math.random()<.5,L=0;
       for(var s=0,k=3+Math.random()*4|0;s<k;s++){var l=(2+Math.random()*6|0)*g*(Math.random()<.5?-1:1),q=pt[pt.length-1];pt.push([hz?q[0]+l:q[0],hz?q[1]:q[1]+l]);L+=Math.abs(l);hz=!hz}
       TR.push({p:pt,L:L,d:Math.random()*L,v:50+Math.random()*90});
     }
@@ -407,8 +404,8 @@
   function pos(t,d){var a=t.p;for(var i=1;i<a.length;i++){var l=Math.abs(a[i][0]-a[i-1][0])+Math.abs(a[i][1]-a[i-1][1]);if(d<=l){var f=d/l;return[a[i-1][0]+(a[i][0]-a[i-1][0])*f,a[i-1][1]+(a[i][1]-a[i-1][1])*f]}d-=l}return a[a.length-1]}
   function cdraw(ts){
     var dt=Math.min((ts-lt)/1000||0,.05);lt=ts;
-    cc.clearRect(0,0,innerWidth,innerHeight);
-    cc.drawImage(ckStatic,0,0,innerWidth,innerHeight);
+    cc.clearRect(0,0,cktW,cktH);
+    cc.drawImage(ckStatic,0,0,cktW,cktH);
     cc.lineJoin='round';cc.lineCap='round';cc.strokeStyle=P[0];
     TR.forEach(function(t){
       if(!lowMotion)t.d=(t.d+t.v*dt)%(t.L+90);
