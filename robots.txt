@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+Allow: /assets/images/
+
+User-agent: Googlebot-Image
+Allow: /assets/images/
 
 Sitemap: https://gokul-s-vlsi-portfolio.vercel.app/sitemap.xml
