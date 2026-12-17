@@ -649,6 +649,8 @@
           nextSrc=welcomeSources[imgStep++];
         }
         image.src=nextSrc;
+      }else{
+        finishAll();
       }
     }
     image.addEventListener('error',swapWelcomeFallback);
