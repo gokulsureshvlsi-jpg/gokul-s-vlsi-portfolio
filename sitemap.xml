@@ -3,13 +3,9 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://gokul-s-vlsi-portfolio.vercel.app/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
     <image:image>
       <image:loc>https://gokul-s-vlsi-portfolio.vercel.app/assets/images/profile.jpg</image:loc>
-      <image:title>S. Gokul — VLSI Design &amp; Verification Engineer</image:title>
-      <image:caption>S. Gokul, B.E. VLSI Design and Technology student at M. Kumarasamy College of Engineering (MKCE)</image:caption>
+      <image:title>S. Gokul - VLSI Design and Verification Engineer</image:title>
     </image:image>
   </url>
 </urlset>
