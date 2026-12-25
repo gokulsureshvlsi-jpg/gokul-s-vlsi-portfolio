@@ -1,15 +1,15 @@
 (function(){
   var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
-  var mobile=matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches,rm=false,lowMotion=false,root=document.documentElement;
+  var mobile=matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches,isInApp=/LinkedInApp|FBAN|FBAV|Instagram|Line|MicroMessenger|wv\)/i.test(navigator.userAgent),rm=false,lowMotion=false,root=document.documentElement;
   var LIVE_ORIGIN='https://gokul-s-vlsi-portfolio.vercel.app/';
 
   function light(){return root.dataset.theme?root.dataset.theme==='light':matchMedia('(prefers-color-scheme:light)').matches}
   function pal(){return light()?['#d90429','#8d0801','#e85d04','#d97706']:['#ff4757','#c8102e','#ff7a59','#ffd166']}
   var P=pal(),bgWakeFns=[];
-  function isBgActive(){return !document.hidden&&root.classList.contains('intro-done')&&!root.classList.contains('resume-active')}
+  function isBgActive(){return !document.hidden&&!root.classList.contains('intro-active')&&!root.classList.contains('resume-active')}
   function wakeBgLoops(){for(var i=0;i<bgWakeFns.length;i++)bgWakeFns[i]()}
   function animateCanvas(render){
-    var frame=0,last=0,next=0,interval=1000/(mobile?36:45);
+    var frame=0,last=0,next=0,interval=1000/(mobile||isInApp?30:45);
     function tick(now){
       frame=0;
       if(!isBgActive())return;
@@ -35,8 +35,20 @@
     document.addEventListener('visibilitychange',start);
     start();
   }
-  var tgBtn=$('#tg');
-  if(tgBtn)tgBtn.addEventListener('click',function(){root.dataset.theme=light()?'dark':'light';P=pal();if(typeof buildStarSprites==='function')buildStarSprites();if(typeof buildCktStatic==='function')buildCktStatic()});
+  var tgBtn=$('#tg'),metaTheme=$('meta[name="theme-color"]');
+  function syncThemeUI(){
+    var isL=light();
+    if(metaTheme)metaTheme.setAttribute('content',isL?'#fbf8f8':'#0a0a0d');
+    if(tgBtn){tgBtn.textContent=isL?'☾':'☀';tgBtn.setAttribute('aria-pressed',String(isL))}
+  }
+  syncThemeUI();
+  if(tgBtn)tgBtn.addEventListener('click',function(){
+    root.dataset.theme=light()?'dark':'light';
+    P=pal();
+    syncThemeUI();
+    if(typeof buildStarSprites==='function')buildStarSprites();
+    if(typeof buildCktStatic==='function')buildCktStatic();
+  });
   var mnavBtn=$('#mnav'),navLinks=$('#nav-links');
   if(mnavBtn&&navLinks){
     mnavBtn.addEventListener('click',function(e){e.stopPropagation();var op=navLinks.classList.toggle('open-menu');mnavBtn.setAttribute('aria-expanded',String(op))});
@@ -105,7 +117,7 @@
     }
   }
   buildStarSprites();
-  function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,mobile?1.25:1.5);W=Math.min(Math.round(r.width||innerWidth),2560);H=Math.min(Math.round(r.height||innerHeight),2560);cv.width=Math.min(Math.round(W*d),4096);cv.height=Math.min(Math.round(H*d),4096);cx.setTransform(d,0,0,d,0,0);var n=Math.min(36,Math.max(14,W*H/45000|0));S=S.filter(function(p){return p.l});while(S.length<n)S.push(mk())}
+  function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,mobile||isInApp?1.25:1.5);W=Math.min(Math.round(r.width||innerWidth),2560);H=Math.min(Math.round(r.height||innerHeight),2560);cv.width=Math.min(Math.round(W*d),4096);cv.height=Math.min(Math.round(H*d),4096);cx.setTransform(d,0,0,d,0,0);var maxStars=mobile||isInApp?16:36;var n=Math.min(maxStars,Math.max(8,W*H/(mobile||isInApp?72000:45000)|0));S=S.filter(function(p){return p.l});while(S.length<n)S.push(mk())}
   function mk(x,y,k){var a=Math.random()*6.28,v=k?(k===2?.4+Math.random()*1.6:1+Math.random()*6):Math.random()*.35+.05,ci=Math.random()*4|0;return{x:x==null?Math.random()*W:x,y:y==null?Math.random()*H:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(k?0:.12),r:k===2?.5+Math.random()*.9:k?1+Math.random()*2:1+Math.random()*3.6,p:Math.random()*6.28,t:.02+Math.random()*.05,ci:ci,k:k||0,l:k?1:0}}
   function draw(now,step){
     cx.clearRect(0,0,W,H);
@@ -121,7 +133,7 @@
     }
     cx.globalAlpha=1;
   }
-  function burst(x,y,n){if(lowMotion)return;for(var i=0;i<n;i++)S.push(mk(x,y,1));if(S.length>700)S.splice(0,S.length-700)}
+  function burst(x,y,n){if(lowMotion)return;var count=mobile||isInApp?Math.min(n,24):n,cap=mobile||isInApp?180:700;for(var i=0;i<count;i++)S.push(mk(x,y,1));if(S.length>cap)S.splice(0,S.length-cap)}
   if(!lowMotion){
     size();
     var particleResize=0;
@@ -147,7 +159,7 @@
     if(!ptrTick)ptrTick=requestAnimationFrame(flushPointer);
     if(!lowMotion&&isBgActive()){
       var now=performance.now();
-      if(now-lastTrail>24&&Math.random()<.55){lastTrail=now;S.push(mk(e.clientX,e.clientY,2))}
+      if(now-lastTrail>(mobile||isInApp?48:24)&&Math.random()<.5){lastTrail=now;S.push(mk(e.clientX,e.clientY,2))}
     }
   },{passive:true});
   addEventListener('pointerdown',function(e){
@@ -287,8 +299,27 @@
     wakeSw();
   }
 
-  /* Resume Routing & Controls */
-  var savedY=0;
+  /* Resume Routing, Laptop-Matched Mobile Scaling & Controls */
+  var savedY=0,paperFrame=$('#paper-frame'),resumePaper=$('#resume-paper');
+  function fitResumePaper(){
+    if(!paperFrame||!resumePaper||$('#rsm').hidden)return;
+    var rin=$('#rsm .rin');
+    var avail=Math.max(260,Math.floor(rin?rin.clientWidth:innerWidth));
+    if(avail<860){
+      var scale=avail/860;
+      resumePaper.style.width='860px';
+      resumePaper.style.maxWidth='none';
+      resumePaper.style.transform='scale('+scale+')';
+      paperFrame.style.width=avail+'px';
+      paperFrame.style.height=Math.ceil(resumePaper.offsetHeight*scale)+'px';
+    }else{
+      resumePaper.style.width='';
+      resumePaper.style.maxWidth='';
+      resumePaper.style.transform='';
+      paperFrame.style.width='';
+      paperFrame.style.height='';
+    }
+  }
   function openResume(e){
     if(e){e.preventDefault();e.stopPropagation()}
     savedY=scrollY;
@@ -297,6 +328,8 @@
     root.classList.add('resume-active');
     root.classList.remove('cc');
     wakeBgLoops();
+    fitResumePaper();
+    scrollTo(0,0);
     $('#rsm').scrollTop=0;
     try{
       if(location.hash!=='#resume')history.pushState(null,'','#resume');
@@ -325,12 +358,13 @@
     document.body.classList.toggle('rs',r);
     root.classList.toggle('resume-active',r);
     wakeBgLoops();
-    if(r){root.classList.remove('cc');$('#rsm').scrollTop=0}
+    if(r){root.classList.remove('cc');fitResumePaper();scrollTo(0,0);$('#rsm').scrollTop=0}
   }
   $$('a[href="#resume"]').forEach(function(a){a.addEventListener('click',openResume)});
-  var rBack=$('#resume-back'),rPrint=$('#resume-print');
+  var rBack=$('#resume-back'),rPrint=$('#resume-print'),rResize=0;
   if(rBack)rBack.addEventListener('click',closeResume);
   if(rPrint)rPrint.addEventListener('click',function(e){e.stopPropagation();window.print()});
+  addEventListener('resize',function(){if(rResize)return;rResize=requestAnimationFrame(function(){rResize=0;fitResumePaper()})});
   addEventListener('hashchange',route);
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#rsm').hidden)closeResume()});
   route();
@@ -386,14 +420,15 @@
   }
   function cinit(){
     var r=ck.getBoundingClientRect();
-    cktDpr=Math.min(devicePixelRatio||1,mobile?1.25:1.5);
+    cktDpr=Math.min(devicePixelRatio||1,mobile||isInApp?1.25:1.5);
     cktW=Math.min(Math.round(r.width||innerWidth),2560);
     cktH=Math.min(Math.round(r.height||innerHeight),2560);
     ck.width=Math.min(Math.round(cktW*cktDpr),4096);
     ck.height=Math.min(Math.round(cktH*cktDpr),4096);
     cc.setTransform(cktDpr,0,0,cktDpr,0,0);
     TR=[];
-    var n=Math.max(12,Math.min(34,cktW*cktH/52000|0)),g=40;
+    var maxTraces=mobile||isInApp?18:34;
+    var n=Math.max(8,Math.min(maxTraces,cktW*cktH/(mobile||isInApp?62000:52000)|0)),g=40;
     for(var i=0;i<n;i++){
       var x=Math.round(Math.random()*cktW/g)*g,y=Math.round(Math.random()*cktH/g)*g,pt=[[x,y]],hz=Math.random()<.5,L=0;
       for(var s=0,k=3+Math.random()*4|0;s<k;s++){var l=(2+Math.random()*6|0)*g*(Math.random()<.5?-1:1),q=pt[pt.length-1];pt.push([hz?q[0]+l:q[0],hz?q[1]:q[1]+l]);L+=Math.abs(l);hz=!hz}
@@ -430,164 +465,28 @@
   function save(name,blob){
     var url=URL.createObjectURL(blob);
     var a=document.createElement('a');
-    a.href=url;a.download=name;a.rel='noopener';
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(url)},5000);
+    if('download' in a){
+      a.href=url;a.download=name;a.rel='noopener';
+      document.body.appendChild(a);a.click();a.remove();
+    }else{
+      window.open(url,'_blank','noopener');
+    }
+    setTimeout(function(){URL.revokeObjectURL(url)},60000);
   }
   function toast(t){var e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},2400)}
 
-  function buildAtsResumePdfBlob(){
-    var enc=new TextEncoder();
-    function esc(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/\u2022/g,'\\225')}
-    var cmds=[],annots=[];
-    function txt(x,y,sz,font,str){cmds.push('BT /'+font+' '+sz+' Tf '+x+' '+y+' Td ('+esc(str)+') Tj ET')}
-    function linkTxt(x,y,w,sz,font,str,uri){
-      txt(x,y,sz,font,str);
-      annots.push({rect:[x,y-2,x+w,y+sz+1],uri:uri});
-    }
-    function line(x1,y1,x2,y2,w){cmds.push((w||0.8)+' w '+x1+' '+y1+' m '+x2+' '+y2+' l S')}
-    /* Sky-blue (#2b9edb) Vector Icons matching uploaded resume image_73bf5d.png */
-    function drawEmailIcon(x,y){
-      cmds.push('q 0.17 0.62 0.86 rg '+x+' '+y+' 9.4 6.8 re f 1 1 1 RG 0.85 w '+(x+0.4)+' '+(y+6.3)+' m '+(x+4.7)+' '+(y+2.7)+' l '+(x+9.0)+' '+(y+6.3)+' l S Q');
-    }
-    function drawPhoneIcon(x,y){
-      cmds.push('q 0.17 0.62 0.86 rg '+(x+1.2)+' '+(y+6.8)+' m '+(x+2.8)+' '+(y+6.8)+' l '+(x+3.5)+' '+(y+4.9)+' l '+(x+2.4)+' '+(y+4.0)+' l '+(x+4.3)+' '+(y+2.1)+' l '+(x+5.2)+' '+(y+3.2)+' l '+(x+7.1)+' '+(y+2.5)+' l '+(x+7.1)+' '+(y+0.9)+' l '+(x+5.8)+' '+(y+0.4)+' '+(x+1.0)+' '+(y+4.8)+' '+(x+1.2)+' '+(y+6.8)+' c f Q');
-    }
-    function drawPinIcon(x,y){
-      cmds.push('q 0.17 0.62 0.86 rg '+(x+3.8)+' '+(y+0.1)+' m '+(x+1.1)+' '+(y+3.6)+' l '+(x+1.1)+' '+(y+6.8)+' '+(x+6.5)+' '+(y+6.8)+' '+(x+6.5)+' '+(y+3.6)+' c '+(x+3.8)+' '+(y+0.1)+' l f 1 1 1 rg '+(x+2.7)+' '+(y+4.1)+' 2.2 2.2 re f Q');
-    }
-    function drawLinkedinIcon(x,y){
-      cmds.push('q 0.17 0.62 0.86 rg '+x+' '+(y+0.2)+' 8.4 8.0 re f 1 1 1 rg BT /F2 6.6 Tf '+(x+1.2)+' '+(y+2.0)+' Td (in) Tj ET Q');
-    }
-    function drawGithubIcon(x,y){
-      cmds.push('q 0.17 0.62 0.86 rg '+(x+4.2)+' '+(y+0.2)+' m '+(x+6.6)+' '+(y+0.2)+' '+(x+8.2)+' '+(y+1.8)+' '+(x+8.2)+' '+(y+4.1)+' c '+(x+8.2)+' '+(y+6.4)+' '+(x+6.6)+' '+(y+8.0)+' '+(x+4.2)+' '+(y+8.0)+' c '+(x+1.8)+' '+(y+8.0)+' '+(x+0.2)+' '+(y+6.4)+' '+(x+0.2)+' '+(y+4.1)+' c '+(x+0.2)+' '+(y+1.8)+' '+(x+1.8)+' '+(y+0.2)+' '+(x+4.2)+' '+(y+0.2)+' c f 1 1 1 rg '+(x+3.1)+' '+(y+0.2)+' 2.2 2.4 re f '+(x+2.3)+' '+(y+2.6)+' 3.8 2.6 re f '+(x+2.3)+' '+(y+5.1)+' 0.9 1.1 re f '+(x+5.2)+' '+(y+5.1)+' 0.9 1.1 re f Q');
-    }
-    function drawGlobeIcon(x,y){
-      cmds.push('q 0.17 0.62 0.86 rg '+(x+4.2)+' '+(y+0.3)+' m '+(x+6.5)+' '+(y+0.3)+' '+(x+8.0)+' '+(y+1.8)+' '+(x+8.0)+' '+(y+4.1)+' c '+(x+8.0)+' '+(y+6.4)+' '+(x+6.5)+' '+(y+7.9)+' '+(x+4.2)+' '+(y+7.9)+' c '+(x+1.9)+' '+(y+7.9)+' '+(x+0.4)+' '+(y+6.4)+' '+(x+0.4)+' '+(y+4.1)+' c '+(x+0.4)+' '+(y+1.8)+' '+(x+1.9)+' '+(y+0.3)+' '+(x+4.2)+' '+(y+0.3)+' c f 1 1 1 RG 0.7 w '+(x+0.7)+' '+(y+3.1)+' m '+(x+7.7)+' '+(y+3.1)+' l S '+(x+0.7)+' '+(y+5.1)+' m '+(x+7.7)+' '+(y+5.1)+' l S '+(x+4.2)+' '+(y+0.4)+' m '+(x+4.2)+' '+(y+7.8)+' l S Q');
-    }
-    function wrap(str,maxChars){
-      var words=str.split(' '),lines=[],cur='';
-      for(var i=0;i<words.length;i++){
-        var next=cur?cur+' '+words[i]:words[i];
-        if(next.length>maxChars&&cur){lines.push(cur);cur=words[i]}else{cur=next}
-      }
-      if(cur)lines.push(cur);
-      return lines;
-    }
-    var y=766;
-    cmds.push('0.06 0.09 0.16 rg');
-    txt(264,y,20,'F2','Gokul S');y-=17;
-    cmds.push('0.07 0.07 0.07 rg');
-    txt(116,y,9.5,'F2','B.E. Electronics Engineering (VLSI Design and Technology) | Aspiring VLSI Design Intern');y-=15;
-    drawEmailIcon(128,y-0.5);
-    linkTxt(141,y,118,9,'F1','gokulsuresh.vlsi@gmail.com','mailto:gokulsuresh.vlsi@gmail.com');
-    drawPhoneIcon(271,y-0.5);
-    txt(282,y,9,'F1','+91 7558123726');
-    drawPinIcon(362,y-0.5);
-    txt(373,y,9,'F1','Karur, Tamil Nadu, India');y-=14;
-    drawLinkedinIcon(92,y-1.0);
-    linkTxt(104,y,116,8.8,'F1','linkedin.com/in/gokulsureshtech','https://www.linkedin.com/in/gokulsureshtech');
-    drawGithubIcon(232,y-1.0);
-    linkTxt(244,y,116,8.8,'F1','github.com/gokulsureshvlsi-jpg','https://github.com/gokulsureshvlsi-jpg');
-    drawGlobeIcon(372,y-1.0);
-    linkTxt(384,y,126,8.8,'F1','gokul-s-vlsi-portfolio.vercel.app','https://gokul-s-vlsi-portfolio.vercel.app');
-    y-=16;
-
-    function sec(title){
-      cmds.push('0.17 0.62 0.86 rg');txt(42,y,10,'F2',title.toUpperCase());y-=4;
-      cmds.push('0.07 0.07 0.07 RG');line(42,y,553,y,1.1);y-=13;
-      cmds.push('0.07 0.07 0.07 rg');
-    }
-
-    sec('Professional Summary');
-    wrap('Second-year B.E. Electronics Engineering (VLSI Design and Technology) student at M. Kumarasamy College of Engineering with hands-on experience in Verilog HDL, RTL design, testbench development and ModelSim simulation, a published patent application, and projects in Python and Java. Seeking an internship in VLSI design, semiconductor design, or software development.',98).forEach(function(l){txt(42,y,9,'F1',l);y-=11.5});
-    y-=5;
-
-    sec('Education');
-    txt(42,y,9.2,'F2','M. Kumarasamy College of Engineering (MKCE), Karur, Tamil Nadu, India');txt(505,y,9,'F1','2025 - 2029');y-=11.5;
-    txt(42,y,9,'F1','Bachelor of Engineering (B.E.) in Electronics Engineering (VLSI Design and Technology)');y-=11.5;
-    txt(42,y,9,'F1','Current CGPA: 7.86 (through Semester 2)');y-=14;
-    txt(42,y,9.2,'F2','Tiruppur District Government Higher Secondary School, Udumalpet, Tamil Nadu, India');txt(510,y,9,'F1','July 2025');y-=11.5;
-    txt(42,y,9,'F1','Higher Secondary Examination (HSE +2) | 84%');y-=14;
-    txt(42,y,9.2,'F2','Government Higher Secondary School, Kethanur, Tamil Nadu, India');txt(508,y,9,'F1','April 2023');y-=11.5;
-    txt(42,y,9,'F1','Secondary School Leaving Certificate (SSLC) | 85.2%');y-=16;
-
-    sec('Technical Skills');
-    txt(42,y,9,'F2','\u2022  Hardware Design:');txt(128,y,9,'F1','Verilog HDL, RTL Design, Testbench Development, ModelSim, Vivado (learning), Digital Electronics,');y-=11.5;
-    txt(52,y,9,'F1','Semiconductor Fundamentals');y-=12;
-    txt(42,y,9,'F2','\u2022  Programming:');txt(114,y,9,'F1','Python, Java (basics)');y-=12;
-    txt(42,y,9,'F2','\u2022  Tools:');txt(78,y,9,'F1','Linux, Git, GitHub, Arduino IDE, JavaFX, Streamlit');y-=12;
-    txt(42,y,9,'F2','\u2022  Other:');txt(80,y,9,'F1','AI fundamentals, Arduino prototyping (basics), Gemini API');y-=16;
-
-    sec('Projects');
-    txt(42,y,9.2,'F2','Digital Design Projects: 4-bit ALU, 4-to-1 MUX, 2-to-1 MUX');y-=11.5;
-    txt(42,y,9,'F1','\u2022  Designed Verilog RTL and verified each design with testbenches simulated in ModelSim.');y-=14;
-    txt(42,y,9.2,'F2','Adaptive Chip for Sensor Trust Evaluation (Published Patent)');y-=11.5;
-    txt(42,y,9,'F1','\u2022  Co-developed an Arduino Nano prototype that scores sensor readings and triggers an LED and buzzer when a score');y-=11.5;
-    txt(52,y,9,'F1','falls below 85%.');y-=11.5;
-    txt(42,y,9,'F1','\u2022  Patent application No. 202641130562 A was published on 6 Nov 2026.');y-=14;
-    txt(42,y,9.2,'F2','Smart File Organizer');y-=11.5;
-    linkTxt(52,y,246,8.8,'F1','https://github.com/gokulsureshvlsi-jpg/Smart-File-Organizer','https://github.com/gokulsureshvlsi-jpg/Smart-File-Organizer');y-=11.5;
-    txt(42,y,9,'F1','\u2022  Built a JavaFX desktop app that organizes files into categories and detects duplicates using SHA-256 hashing.');y-=14;
-    txt(42,y,9.2,'F2','Voice Notes AI');y-=11.5;
-    linkTxt(52,y,215,8.8,'F1','https://github.com/gokulsureshvlsi-jpg/voice-notes-ai','https://github.com/gokulsureshvlsi-jpg/voice-notes-ai');y-=11.5;
-    txt(42,y,9,'F1','\u2022  Built a Python and Streamlit app that transcribes audio and generates summaries, action items, and key points using the');y-=11.5;
-    txt(52,y,9,'F1','Gemini API.');y-=16;
-
-    sec('Certifications');
-    txt(42,y,8.9,'F2','Verilog HDL - Hands On');txt(144,y,8.9,'F1','- Maven Silicon, Bangalore. Online course.');txt(502,y,8.9,'F1','30 Nov 2026');y-=12;
-    txt(42,y,8.9,'F2','VLSI for Beginners');txt(126,y,8.9,'F1','- NIELIT Calicut, Chips to Startup Programme (MeitY). 5-day online course.');txt(484,y,8.9,'F1','10 to 14 Nov 2026');y-=12;
-    txt(42,y,8.9,'F2','Introduction to Semiconductors');txt(182,y,8.9,'F1','- Intel, India Semiconductor Mission and MeitY. Micro-learning course.');txt(502,y,8.9,'F1','29 Nov 2026');y-=12;
-    txt(42,y,8.9,'F2','Fundamentals of Artificial Intelligence');txt(206,y,8.9,'F1','- NPTEL, IIT Guwahati. Elite certificate.');txt(495,y,8.9,'F1','Jul to Oct 2026');y-=12;
-    txt(42,y,8.9,'F2','NxtWave CCBP 4.0 Academy');txt(169,y,8.9,'F1','- Linux, Git/GitHub, Python');txt(510,y,8.9,'F1','In progress');y-=16;
-
-    sec('Achievements');
-    txt(42,y,8.9,'F2','Second Prize, Project Presentation (EXPO FEST 2026)');txt(275,y,8.9,'F1','- Dept. of ECE and EE (VLSI Design and');txt(504,y,8.9,'F1','16 Oct 2026');y-=11.5;
-    txt(42,y,8.9,'F1','Technology), MKCE');y-=12;
-    txt(42,y,8.9,'F2','Best Award 2026');txt(116,y,8.9,'F1','- Evoriea Skills training program, MKCE');txt(533,y,8.9,'F1','2026');y-=12;
-    txt(42,y,8.9,'F1','Named inventor on published patent application No. 202641130562 A');txt(514,y,8.9,'F1','Nov 2026');
-
-    var stream=cmds.join('\n'),parts=[],len=0,off=[];
-    function w(v){var b=typeof v==='string'?enc.encode(v):v;parts.push(b);len+=b.length}
-    function obj(n,head,data){off[n]=len;w(n+' 0 obj\n'+head);if(data!==undefined){w('\nstream\n');w(data);w('\nendstream')}w('\nendobj\n')}
-    w('%PDF-1.4\n');
-    obj(1,'<</Type/Catalog/Pages 2 0 R>>');
-    obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
-    var annotRefs=annots.map(function(_,idx){return (7+idx)+' 0 R'}).join(' ');
-    obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Annots['+annotRefs+']/Resources<</Font<</F1 4 0 R/F2 5 0 R>>>>/Contents 6 0 R>>');
-    obj(4,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>');
-    obj(5,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>>');
-    obj(6,'<</Length '+stream.length+'>>',stream);
-    annots.forEach(function(an,idx){
-      obj(7+idx,'<</Type/Annot/Subtype/Link/Rect['+an.rect.map(function(v){return v.toFixed(1)}).join(' ')+']/Border[0 0 0]/A<</S/URI/URI('+esc(an.uri)+')>>>>');
-    });
-    var totalObjs=7+annots.length;
-    var xr=len;w('xref\n0 '+totalObjs+'\n0000000000 65535 f \n');
-    for(var n=1;n<totalObjs;n++)w(('0000000000'+off[n]).slice(-10)+' 00000 n \n');
-    w('trailer\n<</Size '+totalObjs+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
-    return new Blob(parts,{type:'application/pdf'});
-  }
-
   var drAts=$('#dr-ats');
   if(drAts){
-    drAts.addEventListener('click',async function(e){
-      e.preventDefault();
-      toast('Downloading ATS Friendly Resume...');
-      var candidates=['Gokul_S_Resume_ATS.pdf','Gokul_S_Resume.pdf'];
-      for(var i=0;i<candidates.length;i++){
-        try{
-          var r=await fetch(candidates[i]);
-          if(r.ok){
-            var buf=await r.arrayBuffer();
-            var hdr=new Uint8Array(buf.slice(0,5));
-            if(hdr[0]===0x25&&hdr[1]===0x50&&hdr[2]===0x44&&hdr[3]===0x46){
-              save('Gokul_S_Resume_ATS.pdf',new Blob([buf],{type:'application/pdf'}));
-              return;
-            }
-          }
-        }catch(err){}
+    var pdfUrl=LIVE_ORIGIN+'Gokul_S_Resume_ATS.pdf';
+    drAts.setAttribute('href',pdfUrl);
+    drAts.addEventListener('click',function(e){
+      if(isInApp){
+        e.preventDefault();
+        toast('Opening ATS Friendly Resume...');
+        window.location.href=pdfUrl;
+        return;
       }
-      save('Gokul_S_Resume_ATS.pdf',buildAtsResumePdfBlob());
+      toast('Downloading ATS Friendly Resume...');
     });
   }
 
@@ -630,10 +529,56 @@
 
   /* ==========================================================================
      WELCOME IMAGE SCATTERING -> MKCE LOGO GOLDEN SEQUENCE -> PORTFOLIO
+     (Strictly hidden unless Replay Intro is clicked -> sessionStorage playIntro === '1')
      ========================================================================== */
   (function(){
-    var boot=$('#boot'),enter=$('#welcome-enter'),mkceStage=$('#mkce-stage'),skipBtn=$('#skip-intro');
-    if(!boot||!enter)return;
+    var boot=$('#boot'),enter=$('#welcome-enter'),mkceStage=$('#mkce-stage'),skipBtn=$('#skip-intro'),replayBtn=$('#replay-intro');
+    if(replayBtn){
+      replayBtn.addEventListener('click',function(){
+        toast('Replaying intro...');
+        try{sessionStorage.setItem('playIntro','1')}catch(e){}
+        setTimeout(function(){location.reload()},220);
+      });
+    }
+    var playIntro=false;
+    try{
+      playIntro=sessionStorage.getItem('playIntro')==='1';
+      if(playIntro)sessionStorage.removeItem('playIntro');
+    }catch(e){}
+
+    function activatePortfolio(){
+      root.classList.remove('intro-active');
+      root.classList.add('intro-done');
+      root.classList.add('skip');
+      wakeBgLoops();
+      animateHeroName();
+      startTypewriter();
+      revealInView();
+    }
+
+    function animateHeroName(){
+      $$('.name span').forEach(function(e,idx){
+        e.style.animation='none';
+        void e.offsetWidth;
+        e.style.animationDelay=(idx*0.07)+'s';
+        e.style.animation='';
+      });
+    }
+
+    if(!playIntro||!boot||!enter){
+      if(boot)boot.hidden=true;
+      if(mkceStage)mkceStage.hidden=true;
+      if(skipBtn)skipBtn.hidden=true;
+      activatePortfolio();
+      return;
+    }
+
+    root.classList.remove('intro-done');
+    root.classList.add('intro-active');
+    boot.hidden=false;
+    if(mkceStage)mkceStage.hidden=false;
+    if(skipBtn)skipBtn.hidden=false;
+
     var image=$('#welcome-img'),canvas=enter.querySelector('.welcome-particles');
     var ctx=canvas?canvas.getContext('2d'):null,started=false,timer=null,safetyTimer=null;
 
@@ -656,24 +601,11 @@
       if(timer)clearTimeout(timer);
       if(safetyTimer)clearTimeout(safetyTimer);
       boot.classList.add('is-closing');
-      if(mkceStage)mkceStage.classList.remove('is-active');
-      if(skipBtn)skipBtn.style.display='none';
-      root.classList.add('skip');
-      root.classList.add('intro-done');
-      wakeBgLoops();
+      boot.hidden=true;
+      if(mkceStage){mkceStage.classList.remove('is-active');mkceStage.hidden=true}
+      if(skipBtn)skipBtn.hidden=true;
       try{scrollTo(0,0)}catch(e){}
-      animateHeroName();
-      startTypewriter();
-      revealInView();
-    }
-
-    function animateHeroName(){
-      $$('.name span').forEach(function(e,idx){
-        e.style.animation='none';
-        void e.offsetWidth;
-        e.style.animationDelay=(idx*0.07)+'s';
-        e.style.animation='';
-      });
+      activatePortfolio();
     }
 
     function launchMkceGoldenSequence(){
@@ -681,17 +613,14 @@
       if(!mkceStage||rm){finishAll();return}
       mkceStage.classList.add('is-active');
       setTimeout(function(){
-        if(skipBtn)skipBtn.style.display='none';
-        root.classList.add('skip');
-        root.classList.add('intro-done');
-        wakeBgLoops();
+        boot.hidden=true;
+        if(skipBtn)skipBtn.hidden=true;
         try{scrollTo(0,0)}catch(e){}
-        animateHeroName();
-        startTypewriter();
-        revealInView();
+        activatePortfolio();
       },4350);
       setTimeout(function(){
         mkceStage.classList.remove('is-active');
+        mkceStage.hidden=true;
         try{scrollTo(0,0)}catch(e){}
       },5450);
     }
@@ -713,7 +642,7 @@
       var scale=Math.min(width/sourceWidth,height/sourceHeight);
       var renderedWidth=sourceWidth*scale,renderedHeight=sourceHeight*scale;
       var destX=(width-renderedWidth)/2,destY=(height-renderedHeight)/2;
-      var dpr=Math.min(devicePixelRatio||1,mobile?1.5:2);
+      var dpr=Math.min(devicePixelRatio||1,1.5);
       canvas.width=Math.round(width*dpr);
       canvas.height=Math.round(height*dpr);
       ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -772,7 +701,6 @@
       requestAnimationFrame(frame);
     }
 
-    if(rm){finishAll();return}
     if(!image.getAttribute('src'))image.src=welcomeSources[imgStep++];
     else imgStep=1;
     if(image.complete&&image.naturalWidth===0)swapWelcomeFallback();
@@ -785,9 +713,9 @@
     if(skipBtn)skipBtn.addEventListener('click',finishAll);
   })();
 
-  /* Custom Microchip Cursor (Desktop Fine Pointer) */
+  /* Custom Microchip Cursor (Desktop Fine Pointer Only — Disabled on Touch) */
   (function(){
-    if(lowMotion||!matchMedia('(pointer:fine)').matches)return;
+    if(lowMotion||!matchMedia('(pointer:fine)').matches||matchMedia('(pointer:coarse)').matches)return;
     var a=$('#cur'),b=$('#cur2'),x=-100,y=-100,bx=-100,by=-100,on=false,chState=false,cursorFrame=0;
     function go(){cursorFrame=0;bx+=(x-bx)*.18;by+=(y-by)*.18;b.style.transform='translate('+bx.toFixed(1)+'px,'+by.toFixed(1)+'px)';if(Math.abs(x-bx)+Math.abs(y-by)>.2)cursorFrame=requestAnimationFrame(go)}
     addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;if(root.classList.contains('resume-active')){root.classList.remove('cc');on=false;if(cursorFrame)cancelAnimationFrame(cursorFrame);cursorFrame=0;return}if(!on){on=true;root.classList.add('cc');bx=x=e.clientX;by=y=e.clientY}x=e.clientX;y=e.clientY;a.style.transform='translate('+x+'px,'+y+'px)';var nextCh=!!e.target.closest('a,button,[role=button],input,textarea,.card,.sl,.cm button,.cbtn');if(nextCh!==chState){chState=nextCh;root.classList.toggle('ch',nextCh)}if(!cursorFrame)cursorFrame=requestAnimationFrame(go)},{passive:true});
