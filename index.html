@@ -29,7 +29,6 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preload" as="image" href="assets/images/profile-mobile.jpg" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/images/profile.jpg" media="(min-width:761px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/images/welcome-portfolio.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -61,14 +60,6 @@ html[data-theme="dark"] body {
 @keyframes bgBreathe {
   0%   { background-position: 0% 0%, 0% 0%, 0px 0px, 0px 0px; }
   100% { background-position: 100% 100%, 0% 0%, 32px 32px, 32px 32px; }
-}
-
-@media (max-width: 760px) {
-  html[data-theme="dark"],
-  html[data-theme="dark"] body {
-    background-attachment: scroll;
-    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-  }
 }
 
 /* Zero fade-in delay on your real background layers */
@@ -238,6 +229,32 @@ nav, nav a, nav button, #play-intro, #tg, #mnav, .btn, #dr-ats, #resume-back, #r
 @media print {
   .rsm .rin { overflow: visible !important; padding: 0 !important; max-width: none !important; }
   #resume-paper { min-width: 0 !important; max-width: none !important; box-shadow: none !important; }
+}
+
+/* Mobile & LinkedIn in-app browser performance boost */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    animation: none !important;
+    background-attachment: scroll !important;
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  }
+  .aur,
+  .hz,
+  #glow,
+  #cur,
+  #cur2 {
+    display: none !important;
+  }
+  #intro-toast {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(12, 12, 16, 0.96) !important;
+  }
+  #ckt,
+  #fx {
+    will-change: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="dark"],
@@ -432,7 +449,7 @@ if (sessionStorage.getItem('playIntro') === '1') {
 <div class="rsm" id="rsm" hidden><div class="rin">
 <div class="cta noprint resume-actions">
   <button class="btn" id="resume-back" type="button">← Back to portfolio</button>
-  <a class="btn p" id="dr-ats" href="Gokul_S_Resume_ATS.pdf" download="Gokul_S_Resume_ATS.pdf">⬇ Download ATS Friendly Resume</a>
+  <a class="btn p" id="dr-ats" href="https://gokul-s-vlsi-portfolio.vercel.app/Gokul_S_Resume_ATS.pdf" target="_blank" rel="noopener" download="Gokul_S_Resume_ATS.pdf">⬇ Download ATS Friendly Resume</a>
   <button class="btn" id="resume-print" type="button">🖨 Print / Save PDF</button>
 </div>
 <article class="paper" id="resume-paper">
@@ -518,31 +535,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (toastPlayBtn) toastPlayBtn.addEventListener('click', triggerIntro);
   if (toastCloseBtn && toast) {
     toastCloseBtn.addEventListener('click', () => toast.classList.remove('show'));
-  }
-
-  // Reliable PDF download on both mobile and laptop
-  const resumeDl = document.getElementById('dr-ats');
-  if (resumeDl) {
-    resumeDl.addEventListener('click', async (e) => {
-      e.preventDefault();
-      const url = resumeDl.getAttribute('href') || 'Gokul_S_Resume_ATS.pdf';
-      const filename = resumeDl.getAttribute('download') || 'Gokul_S_Resume_ATS.pdf';
-      try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('Download failed');
-        const blob = await res.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        const tempLink = document.createElement('a');
-        tempLink.href = blobUrl;
-        tempLink.download = filename;
-        document.body.appendChild(tempLink);
-        tempLink.click();
-        tempLink.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
-      } catch (err) {
-        window.open(url, '_blank', 'noopener');
-      }
-    });
   }
 
   // Immediately kick off canvas/background listeners on the next animation frame
