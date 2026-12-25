@@ -121,7 +121,6 @@
   <div class="mkce-blast"></div>
 </div>
 <button id="skip-intro" type="button" aria-label="Skip intro animation" hidden>Skip Intro ⏭</button>
-<button id="replay-intro" type="button" aria-label="Replay intro animation">↺ Replay Intro</button>
 
 <!-- BACKGROUND PCB CIRCUIT & PARTICLE CANVASES -->
 <canvas id="ckt" aria-hidden="true"></canvas>
@@ -147,7 +146,8 @@
   </div>
   <div class="nav-controls">
     <a class="pill nav-pill-mobile" href="#resume">📄 Resume</a>
-    <button id="tg" type="button" aria-label="Switch light or dark theme">◐</button>
+    <button id="play-intro" type="button" aria-label="Play intro animation" title="Play intro animation">▶</button>
+    <button id="tg" type="button" aria-label="Switch light or dark theme">☀</button>
     <button id="mnav" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
   </div>
 </nav>
@@ -270,6 +270,13 @@
 
 <!-- IMAGE LIGHTBOX VIEWER -->
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer"><button class="lbn lp" type="button" aria-label="Previous">&#8249;</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption><button class="btn lbdl" id="dlc" type="button">⬇ Download this image (PDF)</button></figure><button class="lbn ln" type="button" aria-label="Next">&#8250;</button><button class="lbx" type="button" aria-label="Close">&#215;</button></div>
+
+<!-- FLOATING REPLAY INTRO TOAST -->
+<div id="intro-toast" role="status" aria-live="polite">
+  <span>Want to watch the intro animation?</span>
+  <button id="intro-toast-play" type="button">▶ Replay Intro</button>
+  <button id="intro-toast-close" type="button" aria-label="Close replay popup">×</button>
+</div>
 
 <footer>Still learning, still building.</footer>
 

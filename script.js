@@ -532,14 +532,17 @@
      (Strictly hidden unless Replay Intro is clicked -> sessionStorage playIntro === '1')
      ========================================================================== */
   (function(){
-    var boot=$('#boot'),enter=$('#welcome-enter'),mkceStage=$('#mkce-stage'),skipBtn=$('#skip-intro'),replayBtn=$('#replay-intro');
-    if(replayBtn){
-      replayBtn.addEventListener('click',function(){
-        toast('Replaying intro...');
-        try{sessionStorage.setItem('playIntro','1')}catch(e){}
-        setTimeout(function(){location.reload()},220);
-      });
+    var boot=$('#boot'),enter=$('#welcome-enter'),mkceStage=$('#mkce-stage'),skipBtn=$('#skip-intro');
+    var playBtn=$('#play-intro'),introToast=$('#intro-toast'),toastPlay=$('#intro-toast-play'),toastClose=$('#intro-toast-close');
+    function triggerIntroReplay(){
+      toast('Replaying intro...');
+      try{sessionStorage.setItem('playIntro','1')}catch(e){}
+      setTimeout(function(){try{scrollTo(0,0)}catch(e){}location.reload()},200);
     }
+    if(playBtn)playBtn.addEventListener('click',triggerIntroReplay);
+    if(toastPlay)toastPlay.addEventListener('click',triggerIntroReplay);
+    if(toastClose&&introToast)toastClose.addEventListener('click',function(){introToast.classList.remove('show')});
+
     var playIntro=false;
     try{
       playIntro=sessionStorage.getItem('playIntro')==='1';
@@ -554,6 +557,9 @@
       animateHeroName();
       startTypewriter();
       revealInView();
+      if(introToast&&!playIntro){
+        setTimeout(function(){introToast.classList.add('show')},1400);
+      }
     }
 
     function animateHeroName(){

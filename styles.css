@@ -121,12 +121,16 @@ html.intro-active #ckt,html.intro-active #fx,html.intro-active .aur,html.intro-a
   100%{opacity:0}
 }
 
-/* Skip & Replay Intro Pills */
+/* Skip & Replay Intro Controls */
 #skip-intro{position:fixed;right:18px;bottom:max(18px,env(safe-area-inset-bottom,18px));z-index:120;padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,13,.78);backdrop-filter:blur(8px);color:#f3f1f1;font:600 12px/1 Sora,sans-serif;letter-spacing:.06em;cursor:pointer;opacity:.85;transition:opacity .2s,border-color .2s}
 #skip-intro:hover{opacity:1;border-color:var(--c1)}
-#replay-intro{position:fixed;right:18px;bottom:max(18px,env(safe-area-inset-bottom,18px));z-index:40;padding:8px 16px;border-radius:99px;border:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);color:var(--tx);font:600 12px/1 Sora,sans-serif;letter-spacing:.06em;cursor:pointer;opacity:.88;transition:opacity .2s,border-color .2s,transform .2s}
-#replay-intro:hover{opacity:1;border-color:var(--c1);transform:translateY(-2px)}
-html.intro-active #replay-intro,body.rs #replay-intro{display:none}
+#intro-toast{position:fixed;right:20px;bottom:max(20px,env(safe-area-inset-bottom,20px));z-index:40;display:flex;align-items:center;gap:12px;padding:11px 13px 11px 16px;border-radius:14px;background:color-mix(in srgb,var(--bg) 92%,var(--card));border:1px solid color-mix(in srgb,var(--c1) 42%,var(--bd));box-shadow:0 12px 32px var(--sh),0 0 20px color-mix(in srgb,var(--c1) 14%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--tx);font:500 13.5px/1.3 Sora,system-ui,sans-serif;transform:translateY(28px) scale(.96);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+#intro-toast.show{transform:translateY(0) scale(1);opacity:1;pointer-events:auto}
+#intro-toast-play{border:0;cursor:pointer;padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font:600 12.5px/1 Sora,sans-serif;white-space:nowrap;box-shadow:0 4px 14px color-mix(in srgb,var(--c1) 35%,transparent);transition:transform .2s ease,box-shadow .2s ease}
+#intro-toast-play:hover{transform:translateY(-1px);box-shadow:0 6px 18px color-mix(in srgb,var(--c1) 52%,transparent)}
+#intro-toast-close{border:0;background:transparent;color:var(--mut);font-size:19px;line-height:1;cursor:pointer;padding:4px 6px;transition:color .2s ease}
+#intro-toast-close:hover{color:var(--tx)}
+html.intro-active #intro-toast,body.rs #intro-toast{display:none!important}
 
 /* ==========================================================================
    NAVIGATION
@@ -137,8 +141,9 @@ nav b{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--c1),
 .nav-links a{text-decoration:none;color:var(--mut);font-size:14px;transition:color .2s}
 .nav-links a:hover{color:var(--tx)}
 .nav-controls{display:flex;gap:10px;align-items:center}
-#tg,#mnav{background:var(--card);border:1px solid var(--bd);color:var(--tx);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;display:grid;place-items:center;transition:transform .2s,border-color .2s}
-#tg:hover,#mnav:hover{border-color:var(--c1);transform:scale(1.06)}
+#play-intro,#tg,#mnav{background:var(--card);border:1px solid var(--bd);color:var(--tx);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;display:grid;place-items:center;transition:transform .2s,border-color .2s}
+#play-intro{font-size:12px}
+#play-intro:hover,#tg:hover,#mnav:hover{border-color:var(--c1);transform:scale(1.06)}
 #mnav,.nav-pill-mobile{display:none}
 nav a.pill{padding:8px 18px;border-radius:99px;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c3));color:#ffffff;font-weight:600;text-decoration:none;font-size:14px}
 nav a.pill:hover{color:#ffffff;box-shadow:0 0 24px var(--c2)}
@@ -397,7 +402,11 @@ html,body{background:#fff!important;color:#000!important}body>*:not(.rsm){displa
 @media(max-width:480px){
   nav{padding:calc(10px + env(safe-area-inset-top,0px)) 4vw 10px}
   nav b{font-size:18px;white-space:nowrap}
-  .nav-controls{gap:7px}
+  .nav-controls{gap:6px}
+  #play-intro,#tg,#mnav{width:33px;height:33px}
+  .nav-pill-mobile{padding:6px 12px;font-size:12.5px}
+  #intro-toast{left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom,14px));justify-content:space-between;font-size:12.5px;padding:10px 12px 10px 14px;gap:8px}
+  #intro-toast-play{padding:7px 12px;font-size:12px}
   #boot .welcome-pill{max-width:calc(100vw - 24px);padding:7px 14px;font-size:clamp(10px,3.1vw,12px);letter-spacing:.1em}
   #boot .welcome-hint{max-width:calc(100vw - 24px);padding:6px 12px;font-size:clamp(10.5px,3vw,12px);letter-spacing:.05em}
   .mkce-logo-box{padding:12px 16px}
@@ -407,11 +416,11 @@ html,body{background:#fff!important;color:#000!important}body>*:not(.rsm){displa
 :root[data-theme="light"] .hz::before{opacity:.16}
 :root[data-theme="light"] #work::before,:root[data-theme="light"] #about::before,:root[data-theme="light"] #journey::before,:root[data-theme="light"] #skills::before,:root[data-theme="light"] #certs::before,:root[data-theme="light"] #contact::before{background:rgba(255,255,255,.72);box-shadow:0 14px 40px rgba(26,18,20,.05)}
 :root[data-theme="light"] .chip text.mk{fill:rgba(255,255,255,.72)}
-:root[data-theme="light"] #replay-intro{background:rgba(255,255,255,.92);box-shadow:0 8px 24px rgba(26,18,20,.1)}
+:root[data-theme="light"] #intro-toast{background:rgba(255,255,255,.96);box-shadow:0 12px 32px rgba(26,18,20,.14)}
 /* Pause invisible background animations only while intro or resume modal covers screen */
 html.intro-active .aur i,html.intro-active .hz::before,html.resume-active .aur i,html.resume-active .hz::before{animation-play-state:paused!important}
 @media(max-width:760px),(pointer:coarse){
-  #work::before,#about::before,#journey::before,#skills::before,#certs::before,#contact::before,.stat,.recruiter-quote,#replay-intro,#skip-intro{backdrop-filter:none;-webkit-backdrop-filter:none}
+  #work::before,#about::before,#journey::before,#skills::before,#certs::before,#contact::before,.stat,.recruiter-quote,#intro-toast,#skip-intro{backdrop-filter:none;-webkit-backdrop-filter:none}
   nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:color-mix(in srgb,var(--bg) 82%,transparent)}
 }
 @media(pointer:coarse),(hover:none){
