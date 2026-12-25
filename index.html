@@ -43,7 +43,42 @@
   pointer-events: none !important;
 }
 
-/* Frame-0 deep black background with soft red ambient light (renders before script.js loads) */
+/* Instant frame-0 animated red circuit background (renders before script.js loads) */
+#instant-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: #060609;
+  overflow: hidden;
+}
+#instant-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ibg-trace {
+  stroke-dasharray: 220 380;
+  stroke-opacity: 0.55;
+  animation: traceFlow 5.5s linear infinite;
+}
+.ibg-trace.t2 { animation-duration: 7s; animation-direction: reverse; }
+.ibg-trace.t3 { animation-duration: 6.2s; }
+.ibg-dot {
+  animation: dotPulse 2.4s ease-in-out infinite alternate;
+}
+.ibg-dot.d2 { animation-delay: 0.8s; }
+.ibg-dot.d3 { animation-delay: 1.5s; }
+@keyframes traceFlow {
+  from { stroke-dashoffset: 600; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes dotPulse {
+  from { opacity: 0.3; r: 2.2; }
+  to   { opacity: 1; r: 4; }
+}
+
+/* Deep black background with soft red ambient light */
 html[data-theme="dark"],
 html[data-theme="dark"] body {
   background-color: #060609 !important;
@@ -62,7 +97,7 @@ html[data-theme="dark"] body {
   100% { background-position: 100% 100%, 0% 0%, 32px 32px, 32px 32px; }
 }
 
-/* Zero fade-in delay on your real background layers */
+/* Zero fade-in delay on background layers */
 #main,
 #ckt,
 #fx {
@@ -258,7 +293,9 @@ nav, nav a, nav button, #play-intro, #tg, #mnav, .btn, #dr-ats, #resume-back, #r
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="dark"],
-  html[data-theme="dark"] body {
+  html[data-theme="dark"] body,
+  .ibg-trace,
+  .ibg-dot {
     animation: none !important;
   }
 }
@@ -313,6 +350,40 @@ nav, nav a, nav button, #play-intro, #tg, #mnav, .btn, #dr-ats, #resume-back, #r
 </script>
 </head>
 <body>
+
+<!-- INSTANT FRAME-0 ANIMATED RED CIRCUIT BACKGROUND -->
+<div id="instant-bg" aria-hidden="true">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="ibg-r1" cx="80%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff2d46" stop-opacity="0.28"/>
+        <stop offset="55%" stop-color="#a81224" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#060609" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="ibg-r2" cx="15%" cy="30%" r="42%">
+        <stop offset="0%" stop-color="#ff2d46" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#060609" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1200" height="800" fill="#060609"/>
+    <rect width="1200" height="800" fill="url(#ibg-r1)"/>
+    <rect width="1200" height="800" fill="url(#ibg-r2)"/>
+    <g fill="none" stroke="#ff4757" stroke-width="1.6" stroke-linecap="round">
+      <path class="ibg-trace" d="M0 160 H260 L320 220 H540"/>
+      <path class="ibg-trace t2" d="M1200 180 H920 L860 240 H660"/>
+      <path class="ibg-trace t3" d="M0 580 H210 L270 520 H470 L530 460"/>
+      <path class="ibg-trace" d="M1200 620 H960 L900 560 H720"/>
+      <path class="ibg-trace t2" d="M240 0 V140 L300 200"/>
+      <path class="ibg-trace t3" d="M940 0 V150 L880 210"/>
+    </g>
+    <g fill="#ff5a69">
+      <circle class="ibg-dot" cx="540" cy="220" r="3"/>
+      <circle class="ibg-dot d2" cx="660" cy="240" r="3"/>
+      <circle class="ibg-dot d3" cx="530" cy="460" r="3"/>
+      <circle class="ibg-dot" cx="720" cy="560" r="3"/>
+    </g>
+  </svg>
+</div>
 
 <!-- STAGE 1: WELCOME IMAGE SCATTERING GATE (HIDDEN ON NORMAL LOAD FOR GOOGLE & FAST FIRST PAINT) -->
 <div id="boot" hidden>
@@ -449,7 +520,7 @@ if (sessionStorage.getItem('playIntro') === '1') {
 <div class="rsm" id="rsm" hidden><div class="rin">
 <div class="cta noprint resume-actions">
   <button class="btn" id="resume-back" type="button">← Back to portfolio</button>
-  <a class="btn p" id="dr-ats" href="https://gokul-s-vlsi-portfolio.vercel.app/Gokul_S_Resume_ATS.pdf" target="_blank" rel="noopener" download="Gokul_S_Resume_ATS.pdf">⬇ Download ATS Friendly Resume</a>
+  <a class="btn p" id="dr-ats" href="https://gokul-s-vlsi-portfolio.vercel.app/Gokul_S_Resume_ATS.pdf">⬇ Open / Download ATS Resume (PDF)</a>
   <button class="btn" id="resume-print" type="button">🖨 Print / Save PDF</button>
 </div>
 <article class="paper" id="resume-paper">
@@ -545,6 +616,27 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => toast.classList.add('show'), 1400);
   }
 });
+
+// Capture-phase handler overrides any old script.js listener on #dr-ats so LinkedIn's in-app browser opens the PDF
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('#dr-ats');
+  if (!link) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const pdfUrl = 'https://gokul-s-vlsi-portfolio.vercel.app/Gokul_S_Resume_ATS.pdf';
+  const isInApp = /LinkedInApp|FBAN|FBAV|Instagram|WebView/i.test(navigator.userAgent);
+  if (isInApp) {
+    window.location.href = pdfUrl;
+  } else {
+    const a = document.createElement('a');
+    a.href = pdfUrl;
+    a.download = 'Gokul_S_Resume_ATS.pdf';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+}, true);
 </script>
 </body>
 </html>
