@@ -27,13 +27,27 @@
 <meta name="twitter:image" content="https://gokul-s-vlsi-portfolio.vercel.app/assets/images/profile.jpg">
 <meta name="twitter:image:alt" content="Portrait of S. Gokul, VLSI Design &amp; Verification Engineer">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="preload" as="image" href="assets/images/welcome-portfolio.webp" type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/images/profile-mobile.jpg" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/images/profile.jpg" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/images/welcome-portfolio.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=2">
+<style>
+#boot[hidden],
+#mkce-stage[hidden],
+#skip-intro[hidden] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#main {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,14 +99,14 @@
 </head>
 <body>
 
-<!-- STAGE 1: WELCOME IMAGE SCATTERING GATE -->
-<div id="boot">
+<!-- STAGE 1: WELCOME IMAGE SCATTERING GATE (HIDDEN ON LOAD FOR GOOGLE & FAST FIRST PAINT) -->
+<div id="boot" hidden>
   <div class="bp bl"></div>
   <div class="bp br"></div>
   <button id="welcome-enter" class="welcome-image" type="button" aria-label="Enter the portfolio">
     <span class="welcome-pill">✦ Welcome to my portfolio ✦</span>
     <span class="welcome-hint">Click anywhere to scatter &amp; enter</span>
-    <img id="welcome-img" src="assets/images/welcome-portfolio.webp" width="1171" height="461" fetchpriority="high" decoding="async" alt="Welcome to S. Gokul VLSI Design and Verification Portfolio">
+    <img id="welcome-img" src="assets/images/welcome-portfolio.webp" width="1171" height="461" loading="lazy" decoding="async" alt="Welcome to S. Gokul VLSI Design and Verification Portfolio">
     <svg class="welcome-traces" viewBox="0 0 1169 461" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <path d="M0 39H228L283 94H430L518 182"/>
       <path d="M0 96H247L307 156H464L540 229"/>
@@ -108,19 +122,19 @@
 </div>
 
 <!-- STAGE 2: MKCE LOGO ROTATE-BLUR ZOOM + GOLDEN SCREEN BLAST -->
-<div id="mkce-stage" aria-hidden="true">
+<div id="mkce-stage" hidden aria-hidden="true">
   <div class="mkce-rays"></div>
   <div class="mkce-halo"></div>
   <div class="mkce-card">
     <div class="mkce-logo-box" id="mkce-logo-box">
-      <img id="mkce-logo-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDZkfTVHBhrwciBDwzE1ONqTVx707BZMGzcG1z6biY4tgRYXHgtC-pgos&s=10" alt="M. Kumarasamy College of Engineering (MKCE) Logo" fetchpriority="high" decoding="async">
+      <img id="mkce-logo-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDZkfTVHBhrwciBDwzE1ONqTVx707BZMGzcG1z6biY4tgRYXHgtC-pgos&s=10" alt="M. Kumarasamy College of Engineering (MKCE) Logo" loading="lazy" decoding="async">
     </div>
     <p class="mkce-quote">“This is the place where my VLSI journey begins”</p>
     <span class="mkce-sub">M. Kumarasamy College of Engineering · Karur</span>
   </div>
   <div class="mkce-blast"></div>
 </div>
-<button id="skip-intro" type="button" aria-label="Skip intro animation">Skip Intro ⏭</button>
+<button id="skip-intro" type="button" hidden aria-label="Skip intro animation">Skip Intro ⏭</button>
 
 <!-- BACKGROUND PCB CIRCUIT & PARTICLE CANVASES -->
 <canvas id="ckt" aria-hidden="true"></canvas>
@@ -146,6 +160,7 @@
   </div>
   <div class="nav-controls">
     <a class="pill nav-pill-mobile" href="#resume">📄 Resume</a>
+    <button id="play-intro" type="button" aria-label="Play intro animation" title="Play intro animation">▶</button>
     <button id="tg" type="button" aria-label="Switch light or dark theme">◐</button>
     <button id="mnav" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
   </div>
@@ -272,5 +287,22 @@
 <footer>Still learning, still building.</footer>
 
 <script src="script.js?v=2" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const boot = document.getElementById('boot');
+  const mkce = document.getElementById('mkce-stage');
+  const skip = document.getElementById('skip-intro');
+  const playBtn = document.getElementById('play-intro');
+
+  if (playBtn && boot) {
+    playBtn.addEventListener('click', () => {
+      boot.hidden = false;
+      boot.classList.remove('is-done', 'is-exiting');
+      if (mkce) mkce.hidden = false;
+      if (skip) skip.hidden = false;
+    });
+  }
+});
+</script>
 </body>
 </html>
