@@ -99,14 +99,14 @@
 </head>
 <body>
 
-<!-- STAGE 1: WELCOME IMAGE SCATTERING GATE (HIDDEN ON LOAD FOR GOOGLE & FAST FIRST PAINT) -->
+<!-- STAGE 1: WELCOME IMAGE SCATTERING GATE (HIDDEN ON NORMAL LOAD FOR GOOGLE & FAST FIRST PAINT) -->
 <div id="boot" hidden>
   <div class="bp bl"></div>
   <div class="bp br"></div>
   <button id="welcome-enter" class="welcome-image" type="button" aria-label="Enter the portfolio">
     <span class="welcome-pill">✦ Welcome to my portfolio ✦</span>
     <span class="welcome-hint">Click anywhere to scatter &amp; enter</span>
-    <img id="welcome-img" src="assets/images/welcome-portfolio.webp" width="1171" height="461" loading="lazy" decoding="async" alt="Welcome to S. Gokul VLSI Design and Verification Portfolio">
+    <img id="welcome-img" src="assets/images/welcome-portfolio.webp" width="1171" height="461" decoding="async" alt="Welcome to S. Gokul VLSI Design and Verification Portfolio">
     <svg class="welcome-traces" viewBox="0 0 1169 461" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <path d="M0 39H228L283 94H430L518 182"/>
       <path d="M0 96H247L307 156H464L540 229"/>
@@ -127,7 +127,7 @@
   <div class="mkce-halo"></div>
   <div class="mkce-card">
     <div class="mkce-logo-box" id="mkce-logo-box">
-      <img id="mkce-logo-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDZkfTVHBhrwciBDwzE1ONqTVx707BZMGzcG1z6biY4tgRYXHgtC-pgos&s=10" alt="M. Kumarasamy College of Engineering (MKCE) Logo" loading="lazy" decoding="async">
+      <img id="mkce-logo-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDZkfTVHBhrwciBDwzE1ONqTVx707BZMGzcG1z6biY4tgRYXHgtC-pgos&s=10" alt="M. Kumarasamy College of Engineering (MKCE) Logo" decoding="async">
     </div>
     <p class="mkce-quote">“This is the place where my VLSI journey begins”</p>
     <span class="mkce-sub">M. Kumarasamy College of Engineering · Karur</span>
@@ -135,6 +135,14 @@
   <div class="mkce-blast"></div>
 </div>
 <button id="skip-intro" type="button" hidden aria-label="Skip intro animation">Skip Intro ⏭</button>
+<script>
+if (sessionStorage.getItem('playIntro') === '1') {
+  sessionStorage.removeItem('playIntro');
+  document.getElementById('boot')?.removeAttribute('hidden');
+  document.getElementById('mkce-stage')?.removeAttribute('hidden');
+  document.getElementById('skip-intro')?.removeAttribute('hidden');
+}
+</script>
 
 <!-- BACKGROUND PCB CIRCUIT & PARTICLE CANVASES -->
 <canvas id="ckt" aria-hidden="true"></canvas>
@@ -289,17 +297,11 @@
 <script src="script.js?v=2" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const boot = document.getElementById('boot');
-  const mkce = document.getElementById('mkce-stage');
-  const skip = document.getElementById('skip-intro');
   const playBtn = document.getElementById('play-intro');
-
-  if (playBtn && boot) {
+  if (playBtn) {
     playBtn.addEventListener('click', () => {
-      boot.hidden = false;
-      boot.classList.remove('is-done', 'is-exiting');
-      if (mkce) mkce.hidden = false;
-      if (skip) skip.hidden = false;
+      sessionStorage.setItem('playIntro', '1');
+      window.location.reload();
     });
   }
 });
