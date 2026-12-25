@@ -43,9 +43,136 @@
   visibility: hidden !important;
   pointer-events: none !important;
 }
-#main {
+#main,
+#ckt,
+#fx,
+.aur,
+#glow,
+.hz {
   opacity: 1 !important;
   visibility: visible !important;
+}
+
+/* Smooth animated red PCB line background (guarantees live motion right on open) */
+#live-red-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 75% 25%, rgba(255, 71, 87, 0.08), transparent 48%),
+              radial-gradient(circle at 18% 72%, rgba(255, 46, 76, 0.06), transparent 45%);
+}
+#live-red-bg svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.42;
+}
+#live-red-bg path.base {
+  fill: none;
+  stroke: rgba(255, 71, 87, 0.14);
+  stroke-width: 1.25;
+}
+#live-red-bg path.pulse {
+  fill: none;
+  stroke: #ff4757;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 120 760;
+  filter: drop-shadow(0 0 6px rgba(255, 71, 87, 0.85));
+  animation: redPulse 8s linear infinite;
+}
+#live-red-bg path.pulse.p2 { animation-duration: 10.5s; animation-delay: -3s; }
+#live-red-bg path.pulse.p3 { animation-duration: 12s; animation-delay: -6s; }
+#live-red-bg path.pulse.p4 { animation-duration: 9.2s; animation-delay: -1.5s; }
+#live-red-bg circle.node {
+  fill: #ff4757;
+  opacity: 0.55;
+  animation: nodeGlow 3.2s ease-in-out infinite alternate;
+}
+@keyframes redPulse {
+  from { stroke-dashoffset: 880; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes nodeGlow {
+  from { opacity: 0.25; transform: scale(0.9); }
+  to { opacity: 0.9; transform: scale(1.25); }
+}
+
+/* Light theme adjustment */
+[data-theme="light"] #live-red-bg svg { opacity: 0.28; }
+
+/* Smooth floating Replay Intro popup */
+#intro-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 16px;
+  border-radius: 14px;
+  background: rgba(14, 14, 20, 0.88);
+  border: 1px solid rgba(255, 71, 87, 0.42);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 71, 87, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f4f4f8;
+  font-family: 'Sora', system-ui, sans-serif;
+  font-size: 0.84rem;
+  transform: translateY(28px) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+#intro-toast.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+#intro-toast-play {
+  border: none;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff4757, #d6303f);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(255, 71, 87, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#intro-toast-play:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 71, 87, 0.52);
+}
+#intro-toast-close {
+  border: none;
+  background: transparent;
+  color: rgba(244, 244, 248, 0.65);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 6px;
+  transition: color 0.2s ease;
+}
+#intro-toast-close:hover {
+  color: #fff;
+}
+@media (max-width: 520px) {
+  #intro-toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #live-red-bg path.pulse,
+  #live-red-bg circle.node { animation: none; }
 }
 </style>
 <script type="application/ld+json">
@@ -136,13 +263,37 @@
 </div>
 <button id="skip-intro" type="button" hidden aria-label="Skip intro animation">Skip Intro ⏭</button>
 <script>
+window.__playingIntro = false;
 if (sessionStorage.getItem('playIntro') === '1') {
+  window.__playingIntro = true;
   sessionStorage.removeItem('playIntro');
   document.getElementById('boot')?.removeAttribute('hidden');
   document.getElementById('mkce-stage')?.removeAttribute('hidden');
   document.getElementById('skip-intro')?.removeAttribute('hidden');
 }
 </script>
+
+<!-- ALWAYS-ON SMOOTH RED PCB LINE ANIMATION -->
+<div id="live-red-bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <path class="base" d="M0 140 H240 L310 210 H620 L690 140 H980 L1060 220 H1440"/>
+    <path class="base" d="M0 320 H180 L250 390 H490 L570 310 H920 L1010 400 H1440"/>
+    <path class="base" d="M0 590 H290 L370 510 H740 L820 590 H1160 L1240 510 H1440"/>
+    <path class="base" d="M0 770 H210 L290 690 H660 L750 780 H1100 L1180 700 H1440"/>
+    <path class="pulse" d="M0 140 H240 L310 210 H620 L690 140 H980 L1060 220 H1440"/>
+    <path class="pulse p2" d="M0 320 H180 L250 390 H490 L570 310 H920 L1010 400 H1440"/>
+    <path class="pulse p3" d="M0 590 H290 L370 510 H740 L820 590 H1160 L1240 510 H1440"/>
+    <path class="pulse p4" d="M0 770 H210 L290 690 H660 L750 780 H1100 L1180 700 H1440"/>
+    <circle class="node" cx="240" cy="140" r="3.2"/>
+    <circle class="node" cx="690" cy="140" r="3.2"/>
+    <circle class="node" cx="490" cy="390" r="3.2"/>
+    <circle class="node" cx="1010" cy="400" r="3.2"/>
+    <circle class="node" cx="370" cy="510" r="3.2"/>
+    <circle class="node" cx="820" cy="590" r="3.2"/>
+    <circle class="node" cx="660" cy="690" r="3.2"/>
+    <circle class="node" cx="1180" cy="700" r="3.2"/>
+  </svg>
+</div>
 
 <!-- BACKGROUND PCB CIRCUIT & PARTICLE CANVASES -->
 <canvas id="ckt" aria-hidden="true"></canvas>
@@ -292,17 +443,40 @@ if (sessionStorage.getItem('playIntro') === '1') {
 <!-- IMAGE LIGHTBOX VIEWER -->
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer"><button class="lbn lp" type="button" aria-label="Previous">&#8249;</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption><button class="btn lbdl" id="dlc" type="button">⬇ Download this image (PDF)</button></figure><button class="lbn ln" type="button" aria-label="Next">&#8250;</button><button class="lbx" type="button" aria-label="Close">&#215;</button></div>
 
+<!-- SMOOTH FLOATING REPLAY INTRO POPUP -->
+<div id="intro-toast" role="status" aria-live="polite">
+  <span>Want to watch the intro animation?</span>
+  <button id="intro-toast-play" type="button">▶ Replay Intro</button>
+  <button id="intro-toast-close" type="button" aria-label="Close replay popup">×</button>
+</div>
+
 <footer>Still learning, still building.</footer>
 
 <script src="script.js?v=2" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const playBtn = document.getElementById('play-intro');
-  if (playBtn) {
-    playBtn.addEventListener('click', () => {
-      sessionStorage.setItem('playIntro', '1');
-      window.location.reload();
-    });
+  const triggerIntro = () => {
+    sessionStorage.setItem('playIntro', '1');
+    window.location.reload();
+  };
+
+  const navPlayBtn = document.getElementById('play-intro');
+  const toast = document.getElementById('intro-toast');
+  const toastPlayBtn = document.getElementById('intro-toast-play');
+  const toastCloseBtn = document.getElementById('intro-toast-close');
+
+  if (navPlayBtn) navPlayBtn.addEventListener('click', triggerIntro);
+  if (toastPlayBtn) toastPlayBtn.addEventListener('click', triggerIntro);
+  if (toastCloseBtn && toast) {
+    toastCloseBtn.addEventListener('click', () => toast.classList.remove('show'));
+  }
+
+  // Wake up any canvas/background listeners immediately
+  setTimeout(() => window.dispatchEvent(new Event('resize')), 120);
+
+  // Smoothly show the Replay Intro popup after opening (skipped while intro is playing)
+  if (toast && !window.__playingIntro) {
+    setTimeout(() => toast.classList.add('show'), 1400);
   }
 });
 </script>
