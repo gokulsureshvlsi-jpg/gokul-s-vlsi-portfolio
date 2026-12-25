@@ -44,33 +44,55 @@
   pointer-events: none !important;
 }
 
-/* Deep black background with subtle red ambient light (not over-saturated red) */
+/* Frame-0 deep black background with soft red ambient light (renders before script.js loads) */
+html[data-theme="dark"],
 html[data-theme="dark"] body {
   background-color: #060609 !important;
+  background-image:
+    radial-gradient(circle at 82% 52%, rgba(255, 45, 70, 0.20) 0%, rgba(180, 20, 40, 0.08) 28%, transparent 56%),
+    radial-gradient(circle at 12% 35%, rgba(255, 45, 70, 0.12) 0%, transparent 48%),
+    linear-gradient(rgba(255, 71, 87, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 71, 87, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  background-attachment: fixed;
+  animation: bgBreathe 7s ease-in-out infinite alternate;
 }
+
+@keyframes bgBreathe {
+  0%   { background-position: 0% 0%, 0% 0%, 0px 0px, 0px 0px; }
+  100% { background-position: 100% 100%, 0% 0%, 32px 32px, 32px 32px; }
+}
+
+@media (max-width: 760px) {
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    background-attachment: scroll;
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  }
+}
+
+/* Zero fade-in delay on your real background layers */
 #main,
 #ckt,
 #fx {
   opacity: 1 !important;
   visibility: visible !important;
+  transition: none !important;
+  animation-delay: 0s !important;
 }
 .aur,
 #glow,
 .hz {
   visibility: visible !important;
   pointer-events: none !important;
+  transition: none !important;
+  animation-delay: 0s !important;
 }
-html[data-theme="dark"] .aur {
-  opacity: 0.42 !important;
-}
-html[data-theme="dark"] #glow {
-  opacity: 0.35 !important;
-}
-html[data-theme="dark"] .hz {
-  opacity: 0.25 !important;
-}
+html[data-theme="dark"] .aur { opacity: 0.42 !important; }
+html[data-theme="dark"] #glow { opacity: 0.35 !important; }
+html[data-theme="dark"] .hz { opacity: 0.25 !important; }
 
-/* Ensure background/decor layers never block button clicks */
+/* Never block clicks */
 #ckt, #fx, .aur, #glow, .hz, #cur, #cur2 {
   pointer-events: none !important;
 }
@@ -81,13 +103,12 @@ html[data-theme="dark"] .hz {
 }
 
 /* Prevent the "G" in Gokul S from flashing missing during load */
-#nm,
-#nm span {
+#nm, #nm span {
   opacity: 1 !important;
   transform: none !important;
 }
 
-/* Ensure all interactive controls stay clickable with pointer cursor */
+/* Keep all interactive controls clickable */
 nav, nav a, nav button, #play-intro, #tg, #mnav, .btn, #dr-ats, #resume-back, #resume-print, #skip-intro {
   pointer-events: auto;
   cursor: pointer;
@@ -151,15 +172,20 @@ nav, nav a, nav button, #play-intro, #tg, #mnav, .btn, #dr-ats, #resume-back, #r
   padding: 4px 6px;
   transition: color 0.2s ease;
 }
-#intro-toast-close:hover {
-  color: #fff;
-}
+#intro-toast-close:hover { color: #fff; }
 @media (max-width: 520px) {
   #intro-toast {
     left: 14px;
     right: 14px;
     bottom: 14px;
     justify-content: space-between;
+    font-size: 0.78rem;
+    padding: 10px 12px 10px 14px;
+    gap: 8px;
+  }
+  #intro-toast-play {
+    padding: 7px 12px;
+    font-size: 0.76rem;
   }
 }
 
@@ -206,24 +232,17 @@ nav, nav a, nav button, #play-intro, #tg, #mnav, .btn, #dr-ats, #resume-back, #r
   margin-bottom: 16px;
 }
 @media (max-width: 760px) {
-  .rsm .rin {
-    padding: 12px 10px 24px;
-  }
-  .resume-actions .btn {
-    font-size: 0.86rem;
-    padding: 10px 14px;
-  }
+  .rsm .rin { padding: 12px 10px 24px; }
+  .resume-actions .btn { font-size: 0.86rem; padding: 10px 14px; }
 }
 @media print {
-  .rsm .rin {
-    overflow: visible !important;
-    padding: 0 !important;
-    max-width: none !important;
-  }
-  #resume-paper {
-    min-width: 0 !important;
-    max-width: none !important;
-    box-shadow: none !important;
+  .rsm .rin { overflow: visible !important; padding: 0 !important; max-width: none !important; }
+  #resume-paper { min-width: 0 !important; max-width: none !important; box-shadow: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    animation: none !important;
   }
 }
 </style>
@@ -526,8 +545,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Wake up any canvas/background listeners immediately
-  setTimeout(() => window.dispatchEvent(new Event('resize')), 120);
+  // Immediately kick off canvas/background listeners on the next animation frame
+  requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
 
   // Smoothly show the Replay Intro popup after opening (skipped while intro is playing)
   if (toast && !window.__playingIntro) {
