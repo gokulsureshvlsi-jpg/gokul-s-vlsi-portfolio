@@ -385,7 +385,7 @@ html,body{background:#fff!important;color:#000!important}body>*:not(.rsm){displa
   section{padding:76px 5vw}
   #work,#about,#journey,#skills,#certs,#contact{padding-top:82px;padding-bottom:82px}
   #work::before,#about::before,#journey::before,#skills::before,#certs::before,#contact::before{inset:14px 2vw}
-  .hero{grid-template-columns:1fr;text-align:left;padding-top:84px;gap:20px}
+  .hero{min-height:auto;align-items:start;grid-template-columns:1fr;text-align:left;padding-top:84px;padding-bottom:36px;gap:20px}
   .chipw{order:-1}
   .ab{grid-template-columns:1fr}
   .ab .chipw{order:-1}
