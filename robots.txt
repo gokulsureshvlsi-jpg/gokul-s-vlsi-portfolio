@@ -2,6 +2,14 @@ User-agent: *
 Allow: /
 Allow: /assets/
 Allow: /assets/images/
+Allow: /styles.css
+Allow: /script.js
+
+User-agent: Googlebot
+Allow: /
+Allow: /assets/images/
+Allow: /styles.css
+Allow: /script.js
 
 User-agent: Googlebot-Image
 Allow: /assets/images/
